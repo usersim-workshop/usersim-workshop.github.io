@@ -25,6 +25,8 @@ Then open <http://localhost:8000>.
 index.html      the entire page, in commented sections
 styles.css      design tokens at the top, then components in page order
 graphics.js     three canvas figures
+papers.js       accepted-paper list and spotlight lineup
+papers.json     accepted papers exported from OpenReview (generated)
 geo-data.js     land geometry for the globe (generated)
 assets/         mark, favicon and social card
 tools/          scripts that regenerate the generated assets
@@ -63,6 +65,21 @@ in [`styles.css`](styles.css) need to change.
 
 **Do not put `.prose` on the same element as `.wrap`.** They have equal
 specificity, so the later declaration silently overrides the container width.
+
+## Accepted papers
+
+`papers.json` is exported from OpenReview with program-chair credentials;
+anonymous API requests are challenged, so the site cannot fetch it live:
+
+```bash
+pip install openreview-py
+cd tools
+OPENREVIEW_USERNAME=... OPENREVIEW_PASSWORD=... python3 export_papers.py
+```
+
+Rerun it only when titles, authors, or the set of accepted papers change. PDF
+links always serve the latest revision. The spotlight lineup is the
+`SPOTLIGHTS` list at the top of [`papers.js`](papers.js).
 
 ## Regenerating assets
 
