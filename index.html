@@ -32,12 +32,13 @@
       <img src="assets/mark.svg" width="30" height="30" alt="" aria-hidden="true">
       UserSim @ NeurIPS 2026
     </a>
-    <nav class="nav-links" aria-label="Primary">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
       <a href="#about">About</a>
-      <a href="#audience">Who it&rsquo;s for</a>
       <a href="#program">Program</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#papers">Papers</a>
       <a href="#artifacts">Artifacts</a>
-      <a href="#cfp">Call for Papers</a>
       <a href="#organizers">Organizers</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -57,9 +58,8 @@
       <p class="thesis">Simulated users now drive AI evaluation and training, but when can we trust them?</p>
       <p class="thesis-sub">Making user simulation diverse, faithful, and valid.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#dates">Key Dates</a>
-        <span class="btn btn-closed" aria-disabled="true">Submissions closed</span>
-        <span class="btn btn-closed" aria-disabled="true">Reviewer applications closed</span>
+        <a class="btn btn-primary" href="#program">Schedule</a>
+        <a class="btn btn-primary" href="#papers">Accepted Papers</a>
       </div>
     </div>
 
@@ -228,20 +228,20 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">On the day</p>
-      <h2>Tentative schedule</h2>
+      <h2>Schedule</h2>
     </div>
     <p class="prose reveal"><strong>Location:</strong> Palais des Congr&egrave;s de Paris, Room 352B, 2 Pl. de la Porte Maillot, 75017 Paris. All times are Central European Time and remain subject to minor adjustment.</p>
     <dl class="spec reveal">
       <div><dt>08:30&ndash;08:45</dt><dd>Welcome and workshop framing</dd></div>
-      <div><dt>08:45&ndash;09:30</dt><dd>Keynote by Dirk Hovy</dd></div>
-      <div><dt>09:30&ndash;10:00</dt><dd>Invited talk by Alexis Ross and Manya Bansal, humans&amp;</dd></div>
-      <div><dt>10:00&ndash;11:30</dt><dd>Poster session and coffee; coffee service from 10:00 to 11:00</dd></div>
-      <div><dt>11:30&ndash;12:00</dt><dd>Invited talk by Craig Boutilier</dd></div>
-      <div><dt>12:00&ndash;12:30</dt><dd>Contributed spotlights I</dd></div>
+      <div><dt>08:45&ndash;09:30</dt><dd>Keynote by Dirk Hovy: <a href="#talk-hovy"><em>Are LLMs Good Simulators of Real People?</em></a></dd></div>
+      <div><dt>09:30&ndash;10:00</dt><dd>Invited talk by Alexis Ross and Manya Bansal, humans&amp;: <a href="#talk-humansand"><em>Modeling Human Behavior with Persimmon</em></a></dd></div>
+      <div><dt>10:00&ndash;11:30</dt><dd>Poster session and coffee in Hall Neuilly, boards 544&ndash;579; coffee service from 10:00 to 11:00</dd></div>
+      <div><dt>11:30&ndash;12:00</dt><dd>Invited talk by Craig Boutilier: <a href="#talk-boutilier"><em>LLM-based User Simulation for Interactive Systems: A Probabilistic Inference Perspective</em></a></dd></div>
+      <div><dt>12:00&ndash;12:30</dt><dd><a href="#spotlights">Contributed spotlights I</a></dd></div>
       <div><dt>12:30&ndash;14:00</dt><dd>Lunch break</dd></div>
-      <div><dt>14:00&ndash;14:30</dt><dd>Invited talk by Hyunwoo Kim</dd></div>
+      <div><dt>14:00&ndash;14:30</dt><dd>Invited talk by Hyunwoo Kim: <a href="#talk-kim"><em>Beyond Fidelity: Why Simulating Users Is Not Enough</em></a></dd></div>
       <div><dt>14:30&ndash;15:00</dt><dd>Invited talk by Seraphina Goldfarb-Tarrant</dd></div>
-      <div><dt>15:00&ndash;15:30</dt><dd>Contributed spotlights II</dd></div>
+      <div><dt>15:00&ndash;15:30</dt><dd><a href="#spotlights">Contributed spotlights II</a></dd></div>
       <div><dt>15:30&ndash;16:15</dt><dd>Cross-community panel: What Must User Simulation Capture?</dd></div>
       <div><dt>16:15&ndash;16:45</dt><dd>Coffee break</dd></div>
       <div><dt>16:45&ndash;17:30</dt><dd>Cross-community breakout and working session</dd></div>
@@ -251,8 +251,56 @@
 
     <p class="draft-note reveal"><strong>Venue update:</strong> The NeurIPS Paris chairs moved the workshops from Sorbonne University (Jussieu) to the Palais des Congr&egrave;s because ongoing student protests have blocked access to Jussieu for several weeks. The new location places the workshops in the same venue as the main conference and removes the need to travel between conference sites.</p>
 
-    <h3 class="topics-head">Poster requirements</h3>
+    <h3 class="topics-head" id="talks">Talks</h3>
+    <ol class="talk-list reveal">
+      <li class="talk" id="talk-hovy">
+        <p class="talk-meta">08:45 &middot; Keynote &middot; Dirk Hovy, Bocconi University</p>
+        <h4 class="talk-title">Are LLMs Good Simulators of Real People?</h4>
+        <p class="talk-abstract">LLMs are increasingly used not just to assist people, but to simulate them: as survey respondents, A/B-test audiences, participants in behavioral experiments, and the users against which AI systems are themselves evaluated and trained. This is appealing, but raises a basic question: what exactly are these systems simulating, and why? Drawing on recent work, I will discuss what happens when LLMs interact with real people rather than abstract benchmarks, where simulated people diverge from real ones, and what this means for AI literacy and scientific diversity. I will close with the evidence we should demand before trusting simulated people, and the new research directions this opens up.</p>
+      </li>
+      <li class="talk" id="talk-humansand">
+        <p class="talk-meta">09:30 &middot; Invited talk &middot; Alexis Ross and Manya Bansal, humans&amp;</p>
+        <h4 class="talk-title">Modeling Human Behavior with Persimmon</h4>
+        <p class="talk-abstract">At humans&amp;, we build AI to help people achieve more together. Doing that well requires understanding how people behave across different situations and over time. In this talk, we introduce Persimmon, a model of human behavior in conversations involving multiple people. We discuss why assistant models are bad simulations of human behavior, how we trained Persimmon, and how we evaluate whether its conversations resemble real ones. Finally, we conclude with &amp;Tutor, an AI tutor trained with Persimmon as a simulated learner and show how user models can help train AI for humans.</p>
+      </li>
+      <li class="talk" id="talk-boutilier">
+        <p class="talk-meta">11:30 &middot; Invited talk &middot; Craig Boutilier, Google Research</p>
+        <h4 class="talk-title">LLM-based User Simulation for Interactive Systems: A Probabilistic Inference Perspective</h4>
+        <p class="talk-abstract">Generative AI and agentic methods are transforming how users interact with search, recommendation systems, and other online systems. With the corresponding changes in communication bandwidth and interaction styles, offline evaluation and optimization of multi-turn engagement via user simulation have become critically important. In this talk, I will critique current practices in user simulator development and propose a causal perspective that embraces probabilistic inference as fundamental. I will focus on several key dimensions&mdash;including latent-state modeling, data-driven user profile design, and the off-policy (or counterfactual) robustness of trained simulators&mdash;and provide theoretical and empirical evidence supporting the utility of this approach.</p>
+      </li>
+      <li class="talk" id="talk-kim">
+        <p class="talk-meta">14:00 &middot; Invited talk &middot; Hyunwoo Kim, KAIST</p>
+        <h4 class="talk-title">Beyond Fidelity: Why Simulating Users Is Not Enough</h4>
+        <p class="talk-abstract">Does faithfully simulating users lead to valid evaluations of AI systems? Drawing on two recent studies, XYBench and GoodPoint, this talk explores how users&rsquo; requests may obscure their underlying goals and how their reactions provide informative yet imperfect signals of effective assistance. These insights highlight a fundamental challenge for user simulation in AI evaluation and training: behavioral fidelity alone is insufficient without grounding in meaningful human outcomes.</p>
+      </li>
+    </ol>
+
+    <div class="papers" id="papers">
+      <h3 class="topics-head">Accepted papers</h3>
+      <p class="prose reveal">All accepted papers are available on OpenReview as a public, non-archival collection; they do not appear in the archival NeurIPS proceedings. Papers with an in-person presenter appear at the poster session from 10:00 to 11:30 in Hall Neuilly, boards 544&ndash;579, and selected papers also as contributed spotlights.</p>
+      <div class="btn-row reveal">
+        <a class="btn btn-primary" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/UserSim#tab-accepted-papers">Browse accepted papers on OpenReview</a>
+      </div>
+
+      <div class="spotlights" id="spotlights" data-spotlights hidden></div>
+
+      <div class="paper-browser" data-papers hidden>
+        <h4 class="paper-browser-head">All accepted papers</h4>
+        <div class="paper-tools">
+          <label class="paper-search">
+            <span class="visually-hidden">Search accepted papers</span>
+            <input type="search" placeholder="Search by title, author, or keyword" data-paper-search>
+          </label>
+          <button class="paper-toggle" type="button" aria-expanded="false" aria-controls="paper-list" data-paper-toggle>Show all papers</button>
+        </div>
+        <p class="paper-count" data-paper-count aria-live="polite"></p>
+        <ol class="paper-list" id="paper-list" data-paper-list></ol>
+      </div>
+    </div>
+
+    <h3 class="topics-head">Poster session</h3>
     <ul class="detail-list reveal">
+      <li><strong>Location:</strong> Hall Neuilly, poster boards 544&ndash;579, from 10:00 to 11:30.</li>
       <li><strong>Format:</strong> A1 portrait, or up to 90 cm high by 61 cm wide (35.43 inches high by 24.02 inches wide).</li>
       <li><strong>Display:</strong> Using the designated poster boards is mandatory. Hanging posters on venue walls is strictly forbidden.</li>
       <li><strong>Mounting:</strong> Poster clips will be provided at the venue.</li>
@@ -709,40 +757,42 @@
         <p>The workshop is on the same date, now at the Palais des Congr&egrave;s de Paris, 2 Pl. de la Porte Maillot, 75017 Paris. If you booked a hotel near Jussieu, there is no need to cancel. The Palais is easy to reach by public transport (M&eacute;tro line 1, Porte Maillot).</p>
       </details>
       <details>
-        <summary>Do I need to be registered for NeurIPS Paris to submit?</summary>
-        <p>No. Submission eligibility did not depend on registration or attendance. This workshop is held in Paris; location matters only for presenting, not for being accepted.</p>
-      </details>
-      <details>
-        <summary>What if no author can attend in Paris?</summary>
-        <p>At least one author is expected to present each accepted paper in person. If no author can attend, the paper remains accepted and listed on this site and OpenReview, but it does not receive a poster slot. Selected papers with an in-person presenter receive spotlight presentations. All poster and spotlight presentations must be delivered in person in Paris.</p>
-      </details>
-      <details>
-        <summary>What are the poster requirements?</summary>
-        <p>Posters must use portrait orientation and be A1 size, or no larger than 90 cm high by 61 cm wide (35.43 inches high by 24.02 inches wide). Authors must use the designated poster boards; hanging posters on venue walls is strictly forbidden. Poster clips will be provided. Authors may order through the <a href="https://www.postersessiononline.eu/pr/poster2.asp?congreso=133526027">NeurIPS Paris workshop poster-printing service</a> by 30 November at 23:00 CET. Posters must be removed at the end of the poster session because the rooms are shared across workshops; any posters left behind will be discarded.</p>
-      </details>
-      <details>
-        <summary>When is the poster session?</summary>
-        <p>UserSim will hold one poster session for all accepted papers from 10:00 to 11:30 CET. Coffee service will be available from 10:00 to 11:00. Poster-board assignments and setup details will be shared closer to the workshop.</p>
-      </details>
-      <details>
-        <summary>How long are spotlight presentations?</summary>
-        <p>Spotlight presentations are five minutes each, with transitions between speakers. Individual Q&amp;A will continue during the poster session. Spotlight papers are still expected to present a poster.</p>
+        <summary>Can I follow the workshop online?</summary>
+        <p>Yes. Registered NeurIPS workshop attendees may follow the workshop virtually through the NeurIPS conference platform. We will add the direct access link when NeurIPS makes it available.</p>
       </details>
       <details>
         <summary>Will lunch and coffee be provided?</summary>
-        <p>Yes. NeurIPS will provide lunch from 12:30 to 14:00 and coffee service from 10:00 to 11:00 and 16:00 to 17:00. Food and drinks other than water are not permitted inside the workshop room and should be consumed in the designated catering and poster areas.</p>
+        <p>Yes. NeurIPS will provide lunch from 12:30 to 14:00 and coffee during the morning poster session from 10:00 to 11:00 and the afternoon break from 16:15 to 16:45. Food and drinks other than water are not permitted inside the workshop room and should be consumed in the designated catering and poster areas.</p>
       </details>
       <details>
         <summary>Are there restrictions in the workshop room?</summary>
         <p>Room capacity is strict, and venue staff may limit entry once capacity is reached. Furniture may not be moved. Only water is permitted inside the workshop room. If a presenter is under 18, please contact the organizers because NeurIPS requires a registered guardian and a signed waiver.</p>
       </details>
       <details>
-        <summary>Can I follow the workshop online?</summary>
-        <p>Yes. Registered NeurIPS workshop attendees may follow the workshop virtually through the NeurIPS conference platform. We will add the direct access link when NeurIPS makes it available.</p>
+        <summary>When is the poster session?</summary>
+        <p>UserSim will hold one poster session for accepted papers with an in-person presenter from 10:00 to 11:30 CET in Hall Neuilly, on poster boards 544&ndash;579. Coffee service will be available from 10:00 to 11:00.</p>
+      </details>
+      <details>
+        <summary>What are the poster requirements?</summary>
+        <p>Posters must use portrait orientation and be A1 size, or no larger than 90 cm high by 61 cm wide (35.43 inches high by 24.02 inches wide). Authors must use the designated poster boards; hanging posters on venue walls is strictly forbidden. Poster clips will be provided. Authors may order through the <a href="https://www.postersessiononline.eu/pr/poster2.asp?congreso=133526027">NeurIPS Paris workshop poster-printing service</a> by 30 November at 23:00 CET. Posters must be removed at the end of the poster session because the rooms are shared across workshops; any posters left behind will be discarded.</p>
+      </details>
+      <details>
+        <summary>How long are spotlight presentations?</summary>
+        <p>Spotlight presentations are five minutes each, with transitions between speakers. Individual Q&amp;A will continue during the poster session. Spotlight papers are still expected to present a poster.</p>
+      </details>
+      <details>
+        <summary>What if no author can attend in Paris?</summary>
+        <p>At least one author is expected to present each accepted paper in person. If no author can attend, the paper remains accepted and listed on this site and OpenReview, but it does not receive a poster slot. Selected papers with an in-person presenter receive spotlight presentations. All poster and spotlight presentations must be delivered in person in Paris.</p>
       </details>
       <details>
         <summary>Will accepted papers be publicly available?</summary>
-        <p>Yes. Accepted camera-ready papers will form a public, non-archival collection on OpenReview. The UserSim website will link to the collection. The papers will not appear in the archival NeurIPS proceedings.</p>
+        <p>Yes. All accepted papers are available as a public, non-archival collection on <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/UserSim#tab-accepted-papers">OpenReview</a> and are listed under <a href="#papers">Accepted papers</a> on this site. The papers do not appear in the archival NeurIPS proceedings.</p>
+      </details>
+
+      <h3 class="faq-group-head">Submission policies</h3>
+      <details>
+        <summary>Do I need to be registered for NeurIPS Paris to submit?</summary>
+        <p>No. Submission eligibility did not depend on registration or attendance. This workshop is held in Paris; location matters only for presenting, not for being accepted.</p>
       </details>
       <details>
         <summary>Is the workshop archival?</summary>
@@ -787,6 +837,7 @@
 
 <script src="geo-data.js"></script>
 <script src="graphics.js"></script>
+<script src="papers.js"></script>
 
 </body>
 </html>

@@ -425,5 +425,26 @@
     var onScroll = function () { nav.classList.toggle('is-stuck', window.scrollY > 40); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    var menuButton = nav.querySelector('.nav-toggle');
+    var setMenu = function (open) {
+      nav.classList.toggle('is-open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? 'Close' : 'Menu';
+    };
+    if (menuButton) {
+      menuButton.addEventListener('click', function () {
+        setMenu(!nav.classList.contains('is-open'));
+      });
+      nav.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+    }
   }
 })();

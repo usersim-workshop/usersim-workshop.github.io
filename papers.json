@@ -1,0 +1,896 @@
+[
+  {
+    "number": 2,
+    "id": "Q3CBBhVnnp",
+    "title": "Predict, Observe, Retrain: Can a Language Model Learn to Pick A/B Test Winners from Its Own Feedback Loop?",
+    "authors": [
+      "Nathan Clark"
+    ],
+    "keywords": [
+      "user simulation",
+      "A/B testing",
+      "prequential evaluation",
+      "LLM fine-tuning",
+      "audience modeling",
+      "Upworthy Research Archive"
+    ],
+    "tldr": "A prequential benchmark on 2,599 real headline A/B tests: a LoRA fine-tune-on-feedback loop picks decisive winners 52.8% vs 25.6% random, with nearly all the gain arriving after the first round of feedback.",
+    "abstract": "Companies spend a lot of money running A/B tests on headlines, ads, and email subject lines. A model that could predict the winner before the test runs would save much of that money. Recent work suggests large language models (LLMs) can simulate human responses, but most evaluations are one-shot: the model predicts, and that is the end of it. Real deployment would be a loop. The model predicts, the real test runs anyway, the outcome comes back, and the model retrains before predicting the next batch.\n\nThis paper runs that loop on real data. We take 2,599 headline A/B tests from the Upworthy Research Archive (43 million impressions of real reader behavior), sort them into ten time-ordered rounds, and require every model to predict each round's winners using only outcomes revealed in earlier rounds. We compare a frozen zero-shot LLM, a few-shot prompted LLM, a gradient-boosted trees baseline on text features, and a small LLM (Qwen2.5-3B) that is LoRA fine-tuned from scratch each round on all outcomes revealed so far. The full loop was run twice with independent random seeds.\n\nThe fine-tuning loop wins clearly. It picks the winner of decisive tests 52.8% of the time on average across the two runs (53.7% and 52.0%) against a 25.6% random baseline, beating the best non-LLM baseline by 15 points in both runs and in every round. The gain arrives almost entirely with the first round of feedback and holds steady, rather than climbing round over round. Zero-shot and few-shot prompting barely beat the trees baseline, which matches earlier reports that prompting alone captures little about real preferences. Two checks back the result up. A memorization probe finds the base model cannot reproduce a single archive headline verbatim (0 of 200). The fine-tuned model also transfers: trained only on Upworthy tests, it ranks 1,803 news headlines from the Microsoft MIND dataset with Spearman correlation 0.37 against real click-through rates, where the base model manages 0.04.\n\nThe loop works and the gains arrive early. What the model learns looks like general clickability, not one site's quirks. At 53% accuracy on decisive pairs, though, it is a tool for pruning candidate pools. It does not replace testing."
+  },
+  {
+    "number": 4,
+    "id": "Ml0KxdEl5Q",
+    "title": "Intent-Preserving Adversarial User Simulation for Multi-Turn Agent Evaluation",
+    "authors": [
+      "Atri Vivek Sharma",
+      "Brian Formento",
+      "Alessio Lomuscio"
+    ],
+    "keywords": [
+      "adversarial attacks",
+      "robustness",
+      "agent evaluation",
+      "user simulation"
+    ],
+    "tldr": "The paper introduces a validity-constrained adversarial user simulator that automatically finds difficult but goal-preserving user behaviors, showing that standard simulated users can substantially overestimate multi-turn agent robustness",
+    "abstract": "Multi-turn agents are commonly evaluated with LLM-based simulated users, which can be overly cooperative and can therefore overestimate an agent's performance. We thus introduce an intent-preserving adversarial user simulator, a\nframework for stress-testing agents with difficult but valid user interactions.\nOur method optimizes the simulator's high-level adversarial plan for each\ntask instance. Candidate planner prompts are evolved with a genetic\nprompt-optimization loop that uses rollout traces, granular task-completion\nsignals, and validity feedback to favor conversations that reduce task success\nwithout changing the user's underlying goal. We evaluate our approach on the\nMultiWOZ dataset and the retail and airline domains of\n$\\tau$-bench with two target LLM agents, comparing against standard simulators and hand-designed non-collaborative user behaviors, and demonstrate the effectiveness of our approach in exposing robustness gaps in both models (decreasing pass^4 by up to $69\\%$ on MultiWOZ and 100\\% on $\\tau$-bench), while maintaining goal preservation performance. A human validation study shows that our automated validity judgments are well calibrated with human annotators, and an analysis of the optimized planner prompts reveals recurring adversarial strategy families, such as conditional and staged information disclosure. Our results show that validity-aware adversarial simulation can expose\nrobustness gaps missed by conventional user simulators."
+  },
+  {
+    "number": 5,
+    "id": "LBLAixDQI7",
+    "title": "Investigating Simulated Guessers for Reinforcement Learning in Codenames",
+    "authors": [
+      "Maxwell Jones",
+      "Fiona Xie",
+      "Pranav Rajbhandari"
+    ],
+    "keywords": [
+      "Reinforcement Learning",
+      "Games",
+      "Simulated Humans"
+    ],
+    "tldr": "We teach an LLM to give clues as a spymaster in codenames, and test training and inference with various \"guessers\", or teammates who must interpret the spymasters clues.",
+    "abstract": "Effective communication requires a language model to understand both its own intent and its audience. We study this problem in Codenames, a word-based reference game in which a spymaster sees a grid of words and gives a one-word clue plus a number, and an independent guesser then selects that many words from the board, corresponding to the clue. The grid also holds opponent words and neutral words, so wrong guesses are costly and the guesser's selections give a verifiable reward.\nWe fine-tune the open source Qwen-4B LLM as the spymaster for this task with simulated human in the loop RL via GRPO. We train across three simulated training guessers: an embedding-similarity heuristic, an open-source LLM, and a stronger closed-source LLM. We evaluate the learned policies in full games across evaluation guessers, opponent spymasters, and board sizes. Our learned-policy win rate exceeds that of the baseline frozen LLM with gains up to 18 percentage points, and our trained models generalize across guessers, board sizes, and board words. Further, RL training reduces spymaster \"overconfidence,\" or the tendency to give numbers that are too high, causing the guesser to guess incorrectly. The policy trained against the strongest simulated guesser produces the highest all-generated-guess precision and the lowest opponent and neutral-word proposal rates across settings, indicating that stronger simulated humans at train time may increase downstream performance.  Finally, we find large additional gains from an inference-time self-critique, where the trained model guesses against its own clue before committing to it and resamples if it cannot recover the intended words. Our code/models will be released upon publication."
+  },
+  {
+    "number": 6,
+    "id": "HF1IfRszUE",
+    "title": "Litmus: Auditing a Synthetic Query Simulator for RAG Evaluation",
+    "authors": [
+      "Madhava Gaikwad"
+    ],
+    "keywords": [
+      "RAG evaluation",
+      "synthetic query generation",
+      "LLM-as-a-judge calibration",
+      "evaluation set diagnostics"
+    ],
+    "tldr": "",
+    "abstract": "A synthetic query generator is a user simulator.\nIt picks the questions a retrieval-augmented system is tested on, so every conclusion about that system rests on its choices.\nThose choices are rarely reported and almost never checked.\nWe argue that a generator should be built to report on its own failures, and we use \\textsc{Litmus}, a query simulator we built, to show what that buys and where it stops.\nThree failures can void a generated evaluation set.\nThe questions may be answerable from memory, so they test recall and not retrieval.\nThe judge that scores them may have an unknown error profile.\nThe set may cover a narrower range of questions than its configuration asked for.\n\\textsc{Litmus} measures all three from its own output, and on our corpora it fails two of them.\nThe interesting part is how we found out.\nA diagnostic over the judge's own verdicts identified a redundant scoring question, and human annotation on an independent corpus identified the same one.\nSome failures of an instrument are visible in its output, and some need evidence from outside the loop.\nWe say which of ours fall on each side and release code."
+  },
+  {
+    "number": 7,
+    "id": "oV6NzEJ23N",
+    "title": "The Chameleon’s Limit: Investigating Persona Collapse and Homogenization in LLMs",
+    "authors": [
+      "Yunze Xiao",
+      "Vivienne J. Zhang",
+      "Chenghao Yang",
+      "Weihao Xuan",
+      "Jen-tse Huang"
+    ],
+    "keywords": [
+      "LLM social simulation",
+      "homogeneity",
+      "LLM role-play",
+      "persona collapse"
+    ],
+    "tldr": "",
+    "abstract": "Multi-agent LLM simulations require population diversity among agents. However, responses from LLMs with diverse human profiles cluster into classes, unlike human responses that uniformly fill the entire space. In this paper, we formalize this failure as Persona Collapse and quantify its population-level structure. We propose three diagnostic metrics: Coverage (how much of the persona space is occupied), Uniformity (how evenly agents spread across it), and Complexity (how rich the resulting behaviors are). Across ten LLMs on personality (BFI-44), moral reasoning, and self-introduction, collapse is both dimension- and domain-dependent: a model can look diverse on one axis yet be structurally degenerate on another, and can collapse the most in personality while being the most diverse in moral reasoning. Item-level diagnostics further show that variation tracks coarse demographic stereotypes rather than the fine-grained differences each persona specifies. Counter-intuitively, the models with the highest per-persona fidelity produce the most stereotyped populations. We will release our toolkit and data."
+  },
+  {
+    "number": 8,
+    "id": "zgmQo6SfDs",
+    "title": "The PIMMUR Principles: Ensuring Validity in Collective Behavior of LLM Societies",
+    "authors": [
+      "Jiaxu Zhou",
+      "Jen-tse Huang",
+      "Xuhui Zhou",
+      "Man Ho Lam",
+      "Xintao Wang",
+      "Hao Zhu",
+      "Wenxuan Wang",
+      "Maarten Sap"
+    ],
+    "keywords": [
+      "LLM social simulation",
+      "multi-agent society",
+      "validity"
+    ],
+    "tldr": "",
+    "abstract": "Large language models (LLMs) are increasingly deployed to simulate human collective behaviors, yet the methodological rigor of these \"AI societies\" remains under-explored. Through a systematic audit of 39 recent studies, we identify six pervasive flaws, spanning agent profiles, interaction, memory, control, unawareness, and realism (PIMMUR). Our analysis reveals that 89.7% of studies violate at least one principle, undermining simulation validity. We demonstrate that frontier LLMs correctly identify the underlying social experiment in 50.8% of cases, while 61.0% of prompts exert excessive control that pre-determines outcomes. By reproducing five representative experiments (e.g., telephone game), we show that reported collective phenomena often vanish or reverse when PIMMUR principles are enforced, suggesting that many \"emergent\" behaviors are methodological artifacts rather than genuine social dynamics. Our findings suggest that current AI simulations may capture model-specific biases rather than universal human social behaviors, raising critical concerns about the use of LLMs as scientific proxies for human society."
+  },
+  {
+    "number": 9,
+    "id": "URAUroLCXH",
+    "title": "Do Simulated Users Behave Like Humans? Towards a Common Behavioural Measurement Framework with LLM-Based Qualitative Coding",
+    "authors": [
+      "Felix Crabtree",
+      "Ben Griffin",
+      "Yigit Ihlamur"
+    ],
+    "keywords": [
+      "user simulation",
+      "behavioural fidelity",
+      "Sim2Real gap",
+      "human calibration",
+      "LLM-judge auditing",
+      "population heterogeneity",
+      "item response theory",
+      "LLM personality"
+    ],
+    "tldr": "We create a consistent axis on which to measure the personality of both simulated and real users, from any question-answer exchanges.",
+    "abstract": "How do we know whether a simulated user behaves like a real one? Comparing task\noutcomes is not enough, as two users may reach the same outcome while differing\nsystematically in how they respond. Testing behavioural fidelity therefore\nrequires a common measurement scale for real and simulated users. We present\nLIRT (LLM-scored item response theory), a framework for constructing such a\nscale from question--answer transcripts. An LLM codes each exchange against a\nfixed battery of binary behavioural items, and a contextual item response model\nmaps these labels onto shared behavioural dimensions. The model separates\nbehaviour elicited by the question from behaviour attributable to the\nresponder, allowing subjects facing different interactions to be compared on\nthe same axes.\n\nWe first train LIRT on $15,252$ analyst--CEO exchanges from 100 public-company\nearnings calls. It recovers five interpretable behavioural dimensions that\npredict held-out behaviour and reproduce at $r=0.90$ when the same person is\nmeasured on split-half exchanges and at $r=0.80$ across different halves of a\ncareer. Once calibrated, LIRT can place a new subject on these axes from\napproximately ten exchanges without retraining. The same procedure could\ntherefore place simulated users alongside real users and test whether they\nreproduce human behavioural profiles, rather than merely human outcomes.\n\nThere is, however, a second measurement problem, in which LIRT itself relies on an LLM\njudge. Agreement across two LLM families is moderate (Cohen's $\\kappa=0.62$ and\n$0.55$), while a deterministic code-based rater agrees on concrete items but falls to\n$\\kappa\\approx0$ on more interpretive ones. Thus behavioural fidelity can be\nmeasured at scale, but the reliability of the measurement cannot necessarily be assumed.\nWe calibrate LIRT on real humans here; applying the resulting scale to\nsimulated users is the next empirical test."
+  },
+  {
+    "number": 11,
+    "id": "jr6FK5Nvo3",
+    "title": "A Model of Multi-turn Human Persuadability Using Probabilistic Belief Tracing",
+    "authors": [
+      "Jared Moore",
+      "Noah Goodman",
+      "Nick Haber",
+      "Max Kleiman-Weiner"
+    ],
+    "keywords": [
+      "persuasion",
+      "user simulator",
+      "bayesian network",
+      "human experiment"
+    ],
+    "tldr": "PersuasionTrace measures turn-by-turn beliefs in human--LLM persuasion dialogues and uses trajectories to evaluate belief-state simulators; our Bayes Net target matches human dynamics better than vanilla LLM targets.",
+    "abstract": "Large language models can shift human beliefs across high-stakes domains, but most persuasion studies rely on pre/post belief change. These endpoint measures identify whether persuasion occurred, yet miss where and how beliefs moved within a dialogue. We present PERSUASIONTRACE, a framework for studying persuasion in human-LLM interaction. Built on a web-based experimental platform, PERSUASIONTRACE contributes a tool for multi-turn persuasion studies and a process-level evaluation protocol: it records multi-turn belief reports from human or simulated targets of persuasion and supports comparisons of how their beliefs move during dialogue. Using this framework, we find that human targets exhibit heterogeneous patterns of multi-turn belief updates, including low movement and early movement followed by partial regression, and that LLMs are persuasive across generic and personalized topics and multi-turn interactions. Prior work has chiefly used vanilla-prompted LLMs to simulate human targets, but we show that simulator choice materially affects apparent persuader quality. We introduce a Bayesian-network simulated target that maintains an explicit latent belief state over time so each persuader message yields a structured belief update. In blinded pairwise human-likeness evaluation with two annotators = 0.705, real human targets are preferred to our Bayesian target in 95.0% of matched comparisons on average, while the Bayesian target is preferred to the two baseline LLM targets in 96.7% of those head-to-head comparisons on average. PERSUASIONTRACE reframes persuasion evaluation from endpoint movement alone to turn-level measurement, providing a basis for studying when beliefs move and auditing simulator-based evaluations."
+  },
+  {
+    "number": 12,
+    "id": "CJmV5YOjo5",
+    "title": "What Is a Clarification? Estimating Model-Dependent Input Ambiguity",
+    "authors": [
+      "Jingqin Tang",
+      "Tim Tomov",
+      "Sebastian Schmidt",
+      "Dominik Fuchsgruber",
+      "Stephan Günnemann"
+    ],
+    "keywords": [
+      "Large Language Models; Ambiguity; Uncertainty Quantification;"
+    ],
+    "tldr": "We introduce a model-dependent view of ambiguity and CIRCLECLAR, a black-box answer–clarification–answer method that recovers the alternatives accessible to a language model for improved ambiguity detection and answer/clarify/abstain decisions.",
+    "abstract": "Ambiguous inputs can admit multiple valid interpretations, each potentially\nyielding a different answer. Existing work largely treats this ambiguity as a\nproperty of the input, but for a particular language model, only some alternatives\nmay be known and answerable. We therefore distinguish world ambiguity,\ncapturing all alternatives admitted by an input, from model ambiguity, capturing\nthose accessible to the responding model. To characterize these alternatives, we\nformalize natural-language clarifications through three desiderata—uniqueness,\nfaithfulness, and answer equivalence—and show that they induce a one-to-one\ncorrespondence between valid answers and equivalence classes of clarifications.\nThus, an interpretation can be represented either by its answer or by the clarifi-\ncations that uniquely express it. Leveraging this correspondence, we introduce\nCIRCLECLAR, a black-box method that estimates which answers are available\nto a model through an answer–clarification–answer cycle. Across open-domain\nQA and executable Text-to-SQL, CIRCLECLAR achieves strong recovery of these\nanswer sets. In QA, the recovered support yields the strongest overall performance\nin model-dependent ambiguity detection and enables effective selection among\nanswering, clarifying, and abstaining. Together, these results demonstrate the\npractical value of a model-dependent view of ambiguity and it’s characterization\nthrough an answer-clarification correspondences"
+  },
+  {
+    "number": 13,
+    "id": "LSTl29GbCm",
+    "title": "RADIUS: Ranking, Distribution, and Significance - A Comprehensive Alignment Suite for Survey Simulation",
+    "authors": [
+      "Weronika Łajewska",
+      "Paul Missault",
+      "George Davidson",
+      "Saab Mansour"
+    ],
+    "keywords": [
+      "Survey Simulation Alignment",
+      "User Simulation"
+    ],
+    "tldr": "RADIUS is an open, multi-dimensional evaluation suite for LLM survey simulation that jointly measures ranking and distribution alignment with significance testing.",
+    "abstract": "Simulating survey responses with LLMs offers a scalable alternative to costly human data collection, yet evaluation methods remain ad hoc and inconsistent. Current metrics, typically borrowed from adjacent domains, focus on accuracy or distributional similarity while overlooking ranking alignment—whether simulations preserve the relative preference orderings observed in human populations. A simulator may achieve low distributional divergence yet fail to identify the option humans most prefer, a critical gap for decision-making applications. We propose RADIUS, a two-dimensional alignment suite that evaluates survey simulation along complementary axes: 1) RAnking alignment and 2) DIstribUtion alignment, accompanied by statistical Significance testing. Experiments across multiple social surveys and persona sources demonstrate that RADIUS exposes limitations of single-metric evaluation and offers stronger discriminative power. On an independently reproduced simulator, we further show that distributional improvement often coincides with misidentifying the option humans most prefer—a decision-relevant error RADIUS surfaces but distributional metrics miss. We open-source RADIUS to support reproducible and comparable assessment of survey simulators."
+  },
+  {
+    "number": 15,
+    "id": "I1KB8a3LaI",
+    "title": "Plausible but Not Valid: Why Negotiation Evaluation Needs Counterparties That Respond",
+    "authors": [
+      "Anusha Acharya",
+      "Milind Sunil Shah"
+    ],
+    "keywords": [
+      "user simulation",
+      "simulator validity",
+      "LLM agents",
+      "negotiation",
+      "multi-agent evaluation",
+      "evaluation methodology",
+      "construct validity",
+      "training environments"
+    ],
+    "tldr": "Agents reason almost identically against scripted and adaptive counterparties while the consequences diverge, so behavioral similarity, the check most likely to be run, cannot tell whether a simulator is valid.",
+    "abstract": "Agents are increasingly negotiating on behalf of their users, and negotiation is relational i.e., how well it goes depends on what the counterpart does next. Yet these agents are evaluated against scripted counterparties rather than adaptive peers they encounter in reality. We run both arms in a single six-player bargaining environment, holding everything but this opponent class fixed, over 91 games and 118,758 events. The scripted arm passes its standard sanity check while measuring different consequences. It supplies a seventh of the negotiation per agent-seat, 9.2 inbound offers against 62.2, and never counters: zero across 1,531 bot proposals, with no bot having a counter path. It also changes which move the agent uses its turn on, opening more and countering less against the fixture, but the total per-episode count looks balanced, hiding this reallocation. It provides no response gradient either: at a fixed one-card request, four of five seats have an accept rule that ignores the offer, verified at 1,431 of 1,431 bot decisions. Yet the reasoning looks the same in both arms; the opponent-class signal is five to eight times weaker than the same classifier's read on authorship. Only the consequences diverge. Compliance with an explicit rule stated in prompt falls from 81.3% to 70.4% (OR 2.15; the scripted pool is also weaker, and a difficulty adjustment absorbs 8.2% of this), and a refusal shifts from an inventory miss (55.4%) to a price judgment (4.2%). Behavioral similarity is therefore not sufficient evidence of validity: it is the quantity a fixture reproduces best. Consequence-level claims about negotiation need counterparties that generate consequences."
+  },
+  {
+    "number": 18,
+    "id": "jyOgx5kaB2",
+    "title": "From Valid to Useful: Post-Verification Acquisition for Recursive Self-Improving Recommendation",
+    "authors": [
+      "Tonmoy Hasan",
+      "Taylor Foust",
+      "Shao Tang",
+      "Leonardo Neves",
+      "Aman Gupta",
+      "Hiroto Udagawa",
+      "Helder Dias",
+      "Daniel Silva",
+      "Rohan Ramanath"
+    ],
+    "keywords": [
+      "Sequential recommendation",
+      "recursive self-improvement",
+      "post-verification acquisition",
+      "synthetic data generation",
+      "Bayesian active learning by disagreement"
+    ],
+    "tldr": "",
+    "abstract": "Sequential recommenders can generate synthetic interaction sequences and retrain on the augmented corpus in a recursive self-improvement loop. To limit error accumulation, current methods verify each generated sequence remains predictive of the user's real interactions and discard those that drift away from it. Verification does not, however, determine which verified sequences should train the next model. With every verified sequence used for training, source sequences yielding more verified sequences or longer continuations have more influence, although neither quantity indicates how much those sequences will help the next model.\n\nWe formulate the decision of which verified sequences are used to train the next model as *post-verification acquisition* and introduce **Disagreement-Aware Recursive Self-Improving Recommendation (DA-RSIR)**. DA-RSIR caps each source sequence's contribution and ranks its verified sequences by how much the model's predictions disagree over their augmented interactions. It uses a score derived from Bayesian Active Learning by Disagreement (BALD) and estimated with Monte Carlo (MC) dropout. DA-RSIR requires no extra labels, teacher model, or quality scorer. Across four datasets, three recommender models, and two metrics, it improves on the retain-all approach in all 24 comparisons and attains the highest mean in 23 of 24 overall; the aggregate improvement is statistically significant on both metrics. A single DA-RSIR round exceeds the retain-all approach's best gain over five recursive rounds. These findings establish post-verification acquisition as a separate control point in recursive self-improvement, separating which sequences pass verification from which verified sequences are used to train the next model."
+  },
+  {
+    "number": 19,
+    "id": "110DW9QqAk",
+    "title": "From Next-Action Fidelity to Rollout Validity: A Human-Grounded Audit of LLM User Simulators in Repeated Social Interaction",
+    "authors": [
+      "HyeongSeo Jeon",
+      "Donghyun Lee"
+    ],
+    "keywords": [
+      "user simulation",
+      "LLM agents",
+      "simulation validity",
+      "closed-loop evaluation",
+      "multi-agent simulation",
+      "human behavior modeling",
+      "teacher forcing",
+      "social interaction"
+    ],
+    "tldr": "A human-grounded audit of three LLM user simulators: one-step prediction scores and outcome-level agreement both fail to guarantee closed-loop rollout validity, so the two should be validated and reported separately.",
+    "abstract": "Large language models are usually validated as user simulators one response at a time: given a human context, score the next output. In deployment the model's own actions, outcomes, and messages return as its future input. We audit that gap on a laboratory prevention experiment with 679 participants, running Qwen3.5-9B, Gemma-3-27B, and Gemini-3.7-Flash over 60 matched, risk-stratified four-person groups under teacher-forced prediction, autonomous 15-round rollouts, and two rollouts that replay the human communication policy or block message delivery. Because every prompt already carries the participant's own 30-round protection rate, one-step prediction is scored against that prior, and no simulator clearly beats it (Brier differences +.000, +.037, −.009). Once histories are self-generated, between-group correlation falls (.76→.62, .60→.21, .94→.18), between-group variance falls to .23, .02, and .03 of the human value, and each simulator drifts into a pattern of its own: two of the simulators switch decisions about twice as often as people, while the third settles into near-universal protection. Rollouts whose messages are delivered sit 1.0, 2.7, and 6.6 percentage points above delivery-blocked ones. The third simulator still earns a human-like average payoff. Open-loop fit and closed-loop validity are separate claims and should be reported separately."
+  },
+  {
+    "number": 20,
+    "id": "6ADE83mbPS",
+    "title": "StudentSim: Training LLM-based Student Simulators",
+    "authors": [
+      "Ke Yang",
+      "Chenglong Wang",
+      "Michel Galley",
+      "Chandan Singh",
+      "Jeevana Priya Inala",
+      "ChengXiang Zhai",
+      "Jianfeng Gao"
+    ],
+    "keywords": [
+      "student simulator"
+    ],
+    "tldr": "",
+    "abstract": "AI tutors are most useful when they adaptively respond to each student's strengths, weaknesses, and preferred kinds of guidance, but which guidance works for which student is a sparse signal, slow and costly to collect from real students. Student simulators can supply that signal as a proxy, yet existing ones cover only part of what this requires: state-tracking models fit how a student behaves but cannot digest a tutor's explanations or corrections well, while LLMs prompted to role-play a target student follow tutor's guidance fluently but do not reliably reproduce the competence of the student they imitate. We present StudentSim, a training framework that turns sparse per-student data into an individualized simulator for each student through a two-stage pipeline of pooled training followed by per-student specialization, so that the simulator both mirrors the student's own responses and updates them under tutor guidance. To measure these two abilities fairly, we build StudentSimEval, a standardized protocol spanning 60 students across chess, second-language English writing, and mathematics, drawn from public learner datasets whose de-identified student records are shared for research. It scores every method on behavioral fidelity (F↑), how well a simulator matches a student's own responses, and guidance responsiveness (R↑), how readily it updates its response under a tutor's guidance, fitting each method on the same records and scoring it on the same held-out records so results are directly comparable; we release our construction and evaluation code so others can score new methods on the same benchmark and extend it. Across all three domains, our per-student simulators outperform GPT-5.4 on both metrics. In chess, for example, StudentSim reaches F=0.51 and R=0.91, compared with 0.23 and 0.72 for GPT-5.4 and 0.45 and 0.27 for Maia2, a skill-conditioned chess move prediction model. As a proof of concept that the framework also supports AI tutor improvement, a trained StudentSim used as the reward for tutor model reinforcement learning yields a chess tutor that expert humans rate as more accurate, better-guided, and more personalized than both a no-RL baseline and a tutor RL-trained against a GPT-5.4 simulator reward."
+  },
+  {
+    "number": 21,
+    "id": "eti9Wn7ByB",
+    "title": "The User (Simulator) is More Realistic than the Agent: Probing Asymmetry in Simulated Coding Sessions",
+    "authors": [
+      "Parker Seegmiller",
+      "Guram Gogia",
+      "Anand Kumar",
+      "Chinmaya Andukuri",
+      "Soumyadeep Bakshi",
+      "Nazneen Rajani"
+    ],
+    "keywords": [
+      "user simulation",
+      "coding agents",
+      "LLM agents",
+      "introspective probing",
+      "multi-turn agent evaluation",
+      "calibration and overconfidence",
+      "interactive coding"
+    ],
+    "tldr": "We probe what simulated users and coding agents understand mid-session, finding agents overconfident about their success and pace while users track reality.",
+    "abstract": "Simulated users increasingly stand in for people in the evaluation of multi-turn coding agents. However, we know little about what either the user or the agent understands about the coding tasks they work on together. Task reward and agent behavior are the primary metrics used to study these simulated coding environments. If we could instead measure what simulated users and coding agents understand about their broader task objective, we could ask more fundamental questions about the friction between users and agents during live rollouts. We argue that simulated users are ideal for this objective, given that they are more easily probed than human users. However, much like how human user studies require careful design, the probing mechanism of simulated users and coding agents must be designed and validated with care. To that end we introduce fork-and-discard probing. At a chosen step we copy the subject's frozen state onto a disposable branch, ask it a question to gauge its understanding of the session, and discard the branch, so the interrogation never disturbs the rollout and the same moment can be re-queried as often as we like. Probing ten personas, three coding-agent configurations, and five Terminal-Bench-style tasks, we first find that a probe's answer is noisy and shifts with how the question is framed, so each probe must be characterized before it can be trusted. Characterized this way, our probes reveal that coding agents are poor judges of their own sessions, overconfident about both their success and their pace, while simulated users track true reward and remaining work more closely. This asymmetry in understanding between users and agents points to a clear target for future work: coding agents that judge their own progress as honestly as the users they serve, and act on it before friction sets in."
+  },
+  {
+    "number": 22,
+    "id": "cpUfVDjUy6",
+    "title": "Profile-Conditioned Travel User Simulation: An LLM-Based Framework with Multi-Dimensional Realism Evaluation",
+    "authors": [
+      "Peitong Li",
+      "Aleksandr Umnov",
+      "Fengjun Wang"
+    ],
+    "keywords": [
+      "Dialogue Systems ，User Simulation ，Synthetic Data Generation，Large Language Models ，LLM Evaluation"
+    ],
+    "tldr": "",
+    "abstract": "User simulations are crucial for scaling offline evaluation of conversational systems and data generation, but they often mismatch real traffic distributions and produce detectably ``LLM-like'' language. We present a profile-conditioned user simulation framework for a real-life AI trip-planner chatbot (AITP) at a large-scale online travel platform. The method constructs comprehensive profile cards from conversation logs, encoding behavioral attributes and travel preferences to steer traveler intents and trip entity choices and maintain cross-turn consistency. To reduce stylistic artifacts, we introduce Real Pattern Enhancement, which distills human-vs-LLM style differences from real--synthetic contrastive pairs and injects the resulting patterns into the simulator context. The simulator generates multi-turn dialogues in a closed loop by interacting with AITP. We evaluate realism along three dimensions: trip entity distribution alignment (Jensen--Shannon divergence), profile--dialogue consistency, and perceptual authenticity (pointwise and pairwise judgments). On 1{,}000 users, profile conditioning improves distributional alignment (JS $0.2227$ to $0.0586$) and profile faithfulness, while Real Pattern Enhancement reduces detectability to near chance (AUC $\\approx 0.48$; paired accuracy $\\approx 51\\%$). The combined system yields scalable, human-like, profile-faithful travel dialogues.\nWe additionally conduct a blind human study with two annotators on 50 real--synthetic dialogue pairs per setting. Without RPE, annotators identify Profile-only pairs with 98--100\\% accuracy; with Profile+RPE, accuracy falls to 50--62\\%, corroborating improved perceptual realism."
+  },
+  {
+    "number": 23,
+    "id": "d0m45L2PUx",
+    "title": "Back in Style: A Sociolinguistic Approach to Authoring and Measuring Persona Fidelity in User Simulation",
+    "authors": [
+      "Lex Konnelly",
+      "Elena Khasanova",
+      "Riqiang Wang",
+      "Matthias Lee",
+      "Harsh Saini",
+      "Parsa Kavehzadeh",
+      "Mohamed Attia"
+    ],
+    "keywords": [
+      "user simulation",
+      "persona design",
+      "sociolinguistics",
+      "stylometry",
+      "persona fidelity",
+      "agentic evaluation",
+      "task-oriented dialog",
+      "deterministic metrics"
+    ],
+    "tldr": "A sociolinguistic approach to user simulation that defines personas via measurable stylistic traits, evaluated for fidelity using model-free deterministic stylometric metrics.",
+    "abstract": "User simulators increasingly serve as the measurement instrument behind agentic evaluation, yet the fidelity of simulated users in comparison to real human users is generally low and typically assessed by costly, subjective LLM judges. In this pilot study, we ask whether fidelity can instead be measured deterministically by treating a user persona sociolinguistically: as a social type that emerges from observable linguistic style, rather than one predicted by labels or descriptions a model must extrapolate into behaviour. Authoring personas as concrete stylistic rates lets us transfer two established, model-free instruments - authorship-verification stylometry and lexicon-based content analysis - as persona fidelity diagnostics. We A/B-test this schema against a flat descriptive baseline across 5 task-oriented customer-service agents. Results show that the sociolinguistic schema improves how faithfully the simulator renders persona style in terms of overall feature rates, with a caveat that persona style fidelity does not equal persona authenticity. We argue that the metrics prove most useful as an error-attribution analysis, localizing where fidelity breaks down, as a first step towards interventions that would move user simulations towards more faithful renderings of diverse and variable linguistic outputs."
+  },
+  {
+    "number": 24,
+    "id": "TUlc0QR8i1",
+    "title": "Can LLMs Ignore What They Know? Measuring Knowledge Leakage in Persona-Based User Simulation",
+    "authors": [
+      "Sangmin Lee",
+      "Sangwon Lee",
+      "Sungbeom Choi",
+      "Jeeseung Park",
+      "Kibeom Myoung"
+    ],
+    "keywords": [
+      "user simulation",
+      "large language models",
+      "persona prompting",
+      "knowledge leakage",
+      "LLM evaluation"
+    ],
+    "tldr": "A paired real vs fabricated-item audit across 145,560 ratings shows that persona conditioned LLMs leak knowledge their simulated users should lack, distorting ratings in ways self-   reported ignorance does not reveal.",
+    "abstract": "Ask a language model to play a thousand survey respondents and it will: one persona has never heard of your product, another uses it daily, and each answers your questionnaire in character. The catch is that every one of them is played by the same underlying model, which may hold item-specific knowledge the described persona could not have. When persona-conditioned responses are read as respondent-level simulations, each response should reflect the described persona’s knowledge, and the respondent written to know nothing must act as if the model’s knowledge were not there. We test whether it can, and find persistent favourable-item real–twin rating separation under the tested low-knowledge and explicit-ignorance prompts. We define the resulting problem (knowledge leakage: a response bias that arises when knowledge the real user could not have enters the simulated response) and present a methodology for measuring it quantitatively. The core instrument pairs real items with fabricated twins matched in surface form: screened fabricated variants designed to minimize prior item-specific knowledge. The paired difference therefore provides a diagnostic contrast for knowledge leakage even in rating tasks where no answer is correct, and it requires only black-box access. In a rating experiment across three knowledge-handling arms and five API endpoints from two model families, we find, first, that the personas we test do not fully suppress real-item existence and familiarity signals: a favourable-item real–twin rating contrast remains under an explicit in-context statement that the persona has never heard of the item. Second, the unfavourable-item contrast reverses sign across domain groups: pooling all unfavourable-content items across domains the contrast sits near zero (+0.077 [−0.057, +0.204]), yet the same estimator in the same conditions returns−0.359 where the rating scale asks about an item’s documented hazard and +0.438 where it asks about a company or an organisation. A pooled analysis of unfavourable-content items against zero therefore does not detect the opposing domain-group differences. All estimates are conditional on the adequacy of twin construction and screening; human low-knowledge baselines remain necessary for population-level interpretation."
+  },
+  {
+    "number": 26,
+    "id": "AbVFsaszXT",
+    "title": "SWE-DIVE: Multi-Turn Coding Agent Evaluation with Dynamic User Simulation",
+    "authors": [
+      "Lorenz Brehme",
+      "Benjamin Steenhoek",
+      "Ruth Breu"
+    ],
+    "keywords": [
+      "Multi-turn Evaluation",
+      "Dynamic User Simulation",
+      "Coding Agents"
+    ],
+    "tldr": "We introduce SWE-DIVE, a dynamic evaluation framework that uses simulated user personas and a validation loop to test how coding agents handle evolving requirements.",
+    "abstract": "Coding agents are typically evaluated using one-shot, well-formulated prompts. Benchmarks such as SWE-bench use existing GitHub issues as input for a coding agent and evaluate whether the agent successfully solves the task. However, in real-world use cases, prompts are often not as well-formulated or structured as existing GitHub issues. Additionally, a coding agent session is not limited to a single prompt; it typically involves a multi-turn interaction in which the user iteratively adds new tasks and requirements that the agent must fulfill.\n\nTo benchmark these abilities, we developed SWE-DIVE, a dynamic, interactive validation and evaluation framework for benchmarking coding agents in a multi-turn environment. To achieve this, we introduce a user simulator that can simulate different behavioral patterns and communicate with the coding agent. We also introduce a conversation validator that evaluates the user simulator's outputs to determine whether they fulfill the initial requirements and guide the agent toward successfully solving the task. The entire framework is embedded in a Harbor environment, which orchestrates the coding agent, user simulator, and conversation validator, and executes the test environment to determine whether the agent successfully solves the task. Our results and source code are available in our GitHub repository (https://anonymous.4open.science/r/swe-dive-6048)."
+  },
+  {
+    "number": 27,
+    "id": "6IlBv57syN",
+    "title": "Mind2Dialogue: Training Human-Aware Language Models through Shared-State User Simulation",
+    "authors": [
+      "Zixuan Wang",
+      "Yufan Zhou",
+      "Jinzhou Tang",
+      "Chengjun Wu",
+      "Adyasha Patra",
+      "Lyumanshan Ye",
+      "Zhaoxiang Feng",
+      "Letian Peng",
+      "Enze Ma",
+      "Xinle Yu",
+      "Fan Bai",
+      "Zhengding Hu",
+      "Jianyang Gu",
+      "Zhao Wang",
+      "Yufei Ding",
+      "Jingbo Shang",
+      "Tianmin Shu",
+      "Zhiting Hu",
+      "Zhen Wang"
+    ],
+    "keywords": [
+      "User Simulation",
+      "LLM Personalization",
+      "Theory of Mind",
+      "Model Fine-tuning"
+    ],
+    "tldr": "",
+    "abstract": "Personalized assistants must infer users' unobserved beliefs, goals, affect, and social relationships from interaction histories, yet training data rarely provide direct supervision for these latent states or their evolution. We introduce Mind2Dialogue, a scalable simulation framework that generates user–assistant conversations conditioned on evolving structured user states. These states shape both sides of the dialogue: they condition each user message and are observed by an Oracle assistant when generating responses. We then train a student model to reproduce Oracle responses from static persona information and dialogue history, enabling it to approximate state-conditioned behavior without access to the evolving state at inference time. Without requiring per-dialogue human annotation, the pipeline produces M2D-Corpus, which contains synthetic multi-turn dialogues and QA pairs in which assistant responses and answers are grounded in the corresponding latent user states. Fine-tuning Qwen2.5-7B-Instruct on M2D-Corpus improves PrefEval-Gen by 33.4 absolute points and PersonaMem-v2 by 10.0 points over the corresponding base model; the resulting model outperforms memory-augmented and personalization baselines, and the personalization gains hold across three model families. Although trained without explicit Theory-of-Mind supervision, the Qwen and Llama models also improve on ToM benchmarks. Together, these results suggest that personalization and Theory of Mind may rely on a shared capability: inferring latent user states from observed interactions."
+  },
+  {
+    "number": 28,
+    "id": "LdufXr91HP",
+    "title": "Does the Simulator Know the Person? Identity-Specific Validation of Large Language Models for Clinical User Simulation",
+    "authors": [
+      "Mohammad Amin Kamaleddin",
+      "Xiaoyang Liu",
+      "Nghia Le"
+    ],
+    "keywords": [
+      "large language models",
+      "user simulation",
+      "digital twins",
+      "clinical informatics",
+      "longitudinal prediction",
+      "personalized simulation",
+      "healthcare AI"
+    ],
+    "tldr": "Matched identity and retrieval controls show that clinical LLM simulators can achieve high accuracy without reliably modeling the specific person, with person-specific fidelity varying substantially across outcome domains.",
+    "abstract": "Large language models (LLMs) increasingly serve as user simulators, yet a simulator can obtain high predictive accuracy without faithfully representing the particular person it is supposed to emulate. We introduce a longitudinal validation framework that separates persona context, person-specific identity, and LLM reasoning. Using the United States Medical Expenditure Panel Survey (MEPS) Household Component (HC) Panel 27 longitudinal file (HC-252), we predict 27 held-out human outcomes spanning physical function, mental health, and health-care utilization from strictly pre-outcome evidence. The audited experiment covers 8,292 source participants, five participant-isolated folds, 250 evaluation participants per domain, 17 primary and 7 validation conditions, and 68,072 stored predictions. A shuffled-persona negative control isolates identity-specific fidelity; a second matched-information control supplies the exact same personalized neighbor distribution to a deterministic k-nearest-neighbor (kNN) predictor and the LLM. Correct-persona simulation improves accuracy over shuffled personas by 19.5 percentage points (pp) in physical function (95\\% confidence interval (CI), 15.7–23.5; Holm $p=.008$), 6.9 pp in mental health (3.4–10.5; $p=.0025$), and 1.0 pp in utilization ($-1.4$–3.2; not significant). The LLM adds 7.6 pp over the identical kNN prior in physical function (4.2–11.2; $p=.008$), but not in the other domains. A descriptive identity-attribution ratio indicates that only 44\\%, 16\\%, and 3\\% of the total persona-over-question gain is attributable to correct identity in the three domains. Strong persistence baselines further show that point accuracy and probabilistic calibration capture different aspects of validity. These results yield a concrete reporting standard for grounded user simulation: person-matched negative controls, matched-information baselines, behavioral persistence, calibration, and domain-level boundary conditions should accompany aggregate accuracy claims."
+  },
+  {
+    "number": 30,
+    "id": "tWp7zcmBf8",
+    "title": "Diagnosing Empirical Target Retention in Multi-Turn LLM Scenario Construction for Household Food Waste",
+    "authors": [
+      "Yuchen Yang",
+      "Amogh Raina",
+      "Eijiro Mochida",
+      "Daniel Hershcovich"
+    ],
+    "keywords": [
+      "open-ended text generation; empirical grounding; target retention; distributional alignment; multi-turn LLM simulation"
+    ],
+    "tldr": "LLMs can lose empirically assigned food-waste attributes as open-ended scenarios are progressively elaborated across multiple turns, especially for context-dependent waste reasons.",
+    "abstract": "Detailed case-level accounts of household food waste are scarce at scale, while available empirical evidence is often partial or aggregate. LLMs offer a way to elaborate such evidence into contextualized synthetic scenarios, but it is unclear whether assigned empirical properties remain represented as those scenarios become richer. We test this using 100 cases assigned a food category and primary waste reason, comparing one-shot generation (SINGLE) with progressive construction through the same 31 questions in randomized order (Random MULTI). Random MULTI ended with lower fidelity than SINGLE for both food (65.7% vs. 82.0%) and reason (35.3% vs. 45.0%), and greater marginal divergence (food TVD: .297 vs. .170; reason: .543 vs. .360). Most loss accumulated during elaboration rather than final synthesis, with reason declining more strongly than food (INITIAL--Turn 31: -.531 vs. -.207); losses were also positively associated across cases (rho=.414). These results show that externally assigning empirical properties does not ensure their retention as generated scenarios become more contextualized and sequentially elaborated."
+  },
+  {
+    "number": 31,
+    "id": "Kz4BUViEnJ",
+    "title": "Reliable User Simulation in Complex Multi-Step Workflows",
+    "authors": [
+      "Pusala Pavan Teja",
+      "Jayasimha Talur",
+      "Saab Mansour",
+      "Marcello Federico"
+    ],
+    "keywords": [
+      "User simulation",
+      "goal drift",
+      "task-oriented dialogue",
+      "LLM evaluation",
+      "multi-task workflows"
+    ],
+    "tldr": "LLM-based user simulators frequently drift from their assigned goals in complex multi-task workflows, but explicit state tracking (ReUST) reduces goal drift and improves fidelity.",
+    "abstract": "LLM-based user simulators are increasingly used to evaluate conversational assistants, but simulators can drift from their assigned goals, causing evaluations to attribute simulator errors to the assistant. To study simulator fidelity, we introduce a 500-workflow evaluation set formalized as hierarchical task networks. The workflows combine sequential tasks, cross-task dependencies, and fallback options, requiring simulators to track their progress across turns. Under zero-shot prompting, fidelity varies substantially across model tiers and declines as workflow complexity increases. Most failures arise from goal drift, such as skipping options or switching prematurely to a fallback. We further show that assistant response style is a confounder: the same simulator receives substantially different fidelity scores across assistant response styles. We propose ReUST (Reasoning + User State Tracking), which carries dialogue state across turns. ReUST improves Goal Success Rate by more than 12 percentage points on Medium and Large models and substantially reduces sensitivity to assistant response style."
+  },
+  {
+    "number": 32,
+    "id": "pBWEiHVixu",
+    "title": "Uncovering Degradation in Full-Duplex Speech Models via Long, Topic-Driven User Simulation",
+    "authors": [
+      "Sathvik Udupa",
+      "Naveen Kumar"
+    ],
+    "keywords": [
+      "user simulation",
+      "full duplex speech models",
+      "multi-turn degradation sim2real gap"
+    ],
+    "tldr": "We build long, topic-consistent user-simulator dialogues from short naturalistic corpora and use them to drive user-simulation and  detect multi-turn degradation in full-duplex speech-to-speech models across turn-taking, competence, and engagement.",
+    "abstract": "Full-duplex speech-to-speech systems are increasingly capable of human-like conversational behavior, but whether that behavior holds up over long conversations remains untested. Existing evaluations either use a fixed multi-turn audio and score only the final turn, or test the system with a prompted user-simulator whose own consistency across turns is not well controlled. We present a framework for measuring multi-turn degradation in full-duplex systems, built on a topic-driven user simulator grounded in a long reference dialogue chain, which gives explicit control over persona, topic progression and responsiveness. Since naturalistic corpora with such long multi-turn dialogues are scarce, we construct these chains from short dyadic dialogues by scoring speaker initiative, clustering speaker roles, and chaining topically related dialogues. The simulator drives a live conversation with the target system using a turn-taking model, reference-steered user-LLM, and expressive speech synthesis. We score every system turn along three axes grounded in the dialogue literature across turn-taking, competence and engagement taxonomy. We further propose turn-anchor rules to determine multi-turn evaluation segments for full duplex audio. We run 100 simulations per system, up to 10 minutes each, across three open-source full-duplex speech models. All three models show consistent degradation over the course of a conversation on all three axes, and we detect points of complete model breakdown. Our experiments indicate that PersonaPlex is the most robust, with all engines collapsing sharply late in the conversation as they increasingly stop responding."
+  },
+  {
+    "number": 33,
+    "id": "MQNQmtMH9M",
+    "title": "Can LLMs Simulate Child Users' Behaviors? A Case Study of Trust and Conformity Behaviors",
+    "authors": [
+      "Zhonghao Shi",
+      "Bharath Sriraam R R",
+      "Echo Zexuan Pan",
+      "Savira Dwia Nadela",
+      "Ying Xu"
+    ],
+    "keywords": [
+      "Large Language Models",
+      "AI Safety",
+      "LLM Evaluation",
+      "Human Simulation",
+      "User Simulation",
+      "Child–AI Interaction",
+      "Child Safety",
+      "Human-Centered AI",
+      "Developmental Psychology",
+      "Social Simulation",
+      "Agent Simulation"
+    ],
+    "tldr": "",
+    "abstract": "Large language models (LLMs) are increasingly used to simulate child users in safety evaluations of child-facing AI systems. Yet it remains unclear whether LLMs can accurately reproduce children’s behavior, particularly patterns of trust and conformity that shape how children navigate novel information when interacting with AI systems. Prior work suggests that LLMs can reproduce behavioral patterns observed in social science experiments; however, existing evidence has focused primarily on adults or on children’s performance on linguistic and cognitive tasks. To address this gap, we examined whether frontier LLMs, prompted to act as child participants, could reproduce trust calibration and conformity behaviors observed among children using established paradigms from developmental psychology. In the trust study, human children were more likely to fact-check information after exposure to an unreliable source than after exposure to a reliable source, whereas none of the models reproduced this behavioral shift. In the conformity study, models tended to interpret social-norm messages as instructions, resulting in greater conformity than was observed among children and a failure to capture age-related developmental patterns. GPT 5.6 Sol, when prompted with personas augmented with our proposed Little Six personality attributes, achieved the closest overall distributional match to human responses in both studies. These findings reveal substantial limitations in the use of current LLM-based child simulators as proxies for children in AI safety evaluations."
+  },
+  {
+    "number": 35,
+    "id": "Urp3an6FAx",
+    "title": "Cogent: A Modular Cognitive Architecture for Agentic User Simulation",
+    "authors": [
+      "Yikun Chi",
+      "Adam Davies",
+      "Debarati Das",
+      "Lin Ai",
+      "Scott Counts"
+    ],
+    "keywords": [
+      "simulation",
+      "user simulation",
+      "agents",
+      "cognitive architecture",
+      "cognitive modeling",
+      "computer use",
+      "computer use agents"
+    ],
+    "tldr": "",
+    "abstract": "User simulation can support interface design, accessibility research, and interactive\nagent evaluation, but standard computer-use agents are optimized for task comple\ntion rather than reproducing how people perceive, reason, and act. We introduce\nCOGENT (COGnitive agENT), a modular architecture for simulating user interac\ntion with desktop interfaces. Drawing on established cognitive theories, such as\nNorman’s action cycle and ACT-R, the architecture organizes user simulation into\nmodular processes with explicit representations of perception, memory, user state,\nintentions, and action selection. We evaluate behavioral fidelity using AgentNet\nBench and A11y-CUA, comparing our cognitive agent with direct computer-use\nagents with and without user-simulation prompting, and evaluate attribute fidelity\nusing SENSE-42. Our agent achieves comparable or higher human-behavior repli\ncation than the prompted computer-use baseline: on AgentNetBench, it predicts\n59.8% of recorded human actions exactly, compared with 53.7% for the prompted\nbaseline, while on A11y-CUA it produces similar sequence fidelity (0.437 versus\n0.465). In a single illustrative run example it also reproduces much of the relational\nstructure among human-reported attributes such as workload, effort, frustration,\nand attentiveness ($ρs = 0.860$), although their magnitudes remain imperfectly\ncalibrated. These results show that an explicit cognitive architecture can expose\nexaminable and modifiable intermediate mechanisms while maintaining if not\nimproving fidelity to human behavior"
+  },
+  {
+    "number": 38,
+    "id": "PsT5RQkczL",
+    "title": "You Can't Simulate Grandma: Elder User Simulation Against a Record That Stops at 65",
+    "authors": [
+      "Sathvik Subramanian"
+    ],
+    "keywords": [
+      "user simulation; validity; population fidelity; personas; age; older adults; annotator demographics; evaluation; data documentation."
+    ],
+    "tldr": "Elder user simulation cannot be validated: the human records it would be scored against stop resolving age at 65, and prompted at eight ages inside that gap, three of six LLMs return identical ratings for a 66- and an 88-year-old.",
+    "abstract": "Simulated users are validated by comparison to real ones, which presumes a human record at the resolution the simulation claims. We report a case where that presumption fails silently. Six LLMs rate 200 politeness items under age personas from 25 to 85, plus a no-persona control: 28,800 ratings in all. Inside old age they disagree in direction. Between persona 65 and 85, paired across items and Bonferroni-corrected, one model shifts detectably toward more polite and two toward less, so at most half can be describing the same population. We then verify from released raw data how seven datasets record age (six annotation corpora and the PRISM alignment corpus), finding two failure modes past 65. Some stop resolving: POPQUORN compresses everything past 65 into one topless bin, its largest; PRISM stops at \"65+\"; D3CODE's last boundary is 50; DICES releases only generation labels. Others resolve but run dry: of the three that record exact ages, one holds twelve people aged 75 or over, one holds a single person, and one holds none. No public subjective-judgment corpus we audited distinguishes a 75-year-old rater from an 85-year-old one. Finally we run the control this implies: prompted at eight distinct ages inside the bin, three of six models return identical ratings for a 66- and an 88-year-old on the median item, and none matches the disagreement among five real elders we recruited through community networks. We close with a reporting item for simulation work and a recruitment path that reaches the population platforms do not."
+  },
+  {
+    "number": 39,
+    "id": "69O7xjM5F7",
+    "title": "Prompts versus Rules: Auditing and Controlling Speech Naturalness Behaviors in Voice User Simulators",
+    "authors": [
+      "Riqiang Wang",
+      "Elena Khasanova",
+      "Harsh Saini",
+      "Lex Konnelly",
+      "Parsa Kavehzadeh",
+      "Matthias Lee",
+      "Mohamed Attia"
+    ],
+    "keywords": [
+      "user simulation",
+      "speech naturalness",
+      "full-duplex speech system",
+      "conversational agent evaluation",
+      "speech disfluency generation",
+      "turn-taking",
+      "backchanneling and interruption"
+    ],
+    "tldr": "Prompting LLMs fails to reliably realize speech naturalness behaviors like disfluencies and interruptions, and a rule-based injection method successfully fills the gap.",
+    "abstract": "As voice agents gain more popularity commercially, the user simulators used to evaluate the deployed agents are also being developed to include more realistic, variable, and diverse \\emph{speech naturalness behaviors} --- disfluency, interruption and backchanneling. The quality of the user simulator directly affects the validity of agent evaluation results. However, we find that most studies so far have not examined in detail whether the intended configuration for these behaviors is realized in the simulation. In this study, we audit the realized naturalness behaviors of $\\tau$-Voice, our own LLM-based prompting approach across three models, and our rule-based injection algorithm for disfluency, interruption, and backchanneling. We find that prompting for these behaviors is unreliable and produces speech inconsistent with the instructions, placed and distributed less naturally than the instruction implies. In contrast, our rule-based, model-free algorithm produces controllable and diverse naturalness behaviors more aligned with natural speech. Our results suggest that LLMs not purpose-trained for user simulation are not sufficient on their own to represent authentic user behavior, and that linguistically informed deterministic approaches or specialized models are needed to close the gap; auditing and reporting realized naturalness behaviors, rather than configured settings, is what makes that gap visible."
+  },
+  {
+    "number": 40,
+    "id": "VB2MzIJWbv",
+    "title": "Floor It, Then Fill It: Simulating Creator Ecosystems for Fair Video-Content Recommendation Systems at Billion User Scale",
+    "authors": [
+      "Sohini Roychowdhury",
+      "long sha",
+      "Sunand Agarwal",
+      "Payal Kamboj",
+      "Shuyang Chen",
+      "Junlin Zhang",
+      "Scott Chen",
+      "Hui Zhang"
+    ],
+    "keywords": [
+      "User Simulation",
+      "Content Recommendation",
+      "Creator Equity",
+      "Multi-Armed Bandits",
+      "Sim2Real Gap",
+      "Cold start"
+    ],
+    "tldr": "We simulate 42K creators over 12 weeks to show that a parity-floor + gap-reward bandit allocator guarantees weekly view equity for small creators while growing their organic reach 33% per week.",
+    "abstract": "Engagement-optimized content recommendation systems exhibit a well-documented rich-get-richer dynamic that structurally disadvantages emerging creators on large-scale platforms. Evaluating debiasing interventions at scale demands faithful simulation of creator-viewer ecosystems, yet the fidelity, diversity, and validity of such simulators remain under-explored. We present a grounded user-simulation framework that models a heterogeneous population of ${\\sim}42$K creators and their coupled viewer interactions over 12 weeks, and use it to evaluate equitable view-allocation policies formulated as a budgeted multi-armed bandit (MAB). The simulator captures three behavioral dimensions: (i) creator diversity, modeled via a clustering approach grounded in real platform creator-level distributions; (ii) behavioral fidelity, captured through coupled creator-content state machines that represent growth trajectories, engagement accumulation, and graduation dynamics; and (iii) population-level validity, measured by calibration against observed platform metrics. We evaluate simulative-configurations that vary content-viewership target definitions, reward functions, and a small-creator reserve lever to maximize creator-content recommendation equity. A floor-protected per content-view-target with a view-parity-gap reward guarantees 90\\% of view targets being met by creators every week, grows small-creator organic reach ${\\sim}{+}33\\%$ per week, and achieves high distribution stability (set of creators with funded-views Jaccard $= 0.819$).\nWe analyze the Sim2Real gap and propose validation protocols, contributing evidence for when simulation-derived fairness conclusions can be trusted."
+  },
+  {
+    "number": 42,
+    "id": "6HIZFwdKiN",
+    "title": "A Common Decomposition of Errors in User Simulation",
+    "authors": [
+      "Doruk Okur",
+      "Furkan Pala",
+      "Cem Pehlivan",
+      "Abdulsamet Alan",
+      "Eren Ekrem Kallıkçı",
+      "Baran Atas",
+      "Ömer Veysel Çağatan"
+    ],
+    "keywords": [
+      "user simulation",
+      "error decomposition",
+      "behavioral fidelity",
+      "LLM evaluation",
+      "distribution matching"
+    ],
+    "tldr": "Simulation fidelity is not a scalar but a composition of representation, generalization, realization, measurement, and coverage errors that fail independently and should be diagnosed and reported per-axis.",
+    "abstract": "Simulated users are increasingly used to evaluate and train interactive systems. Their trustworthiness is usually reported as a single human-likeness or fidelity score. We argue that this number aggregates several distinct failure modes that different subcommunities already study separately (persona controllability, population representativeness, behavioral realism, judge reliability, and sample coverage) under different names and with non-comparable metrics. We offer a common decomposition, running from a latent persona to a constructed representation to the human and LLM behavioral distributions and finally to a measurement, under which these scattered problems become facets of one pipeline. Mapping recent findings onto this decomposition, we find that their reported failures correspond to different terms, and that a single aggregate score cannot say which term is responsible for a poor result, since the terms are separable only by targeted intervention and not from a scalar. Fidelity should therefore be reported per axis, and kept distinct from downstream predictive validity. The result is a reporting card, one row per axis, that records what to report, what evidence establishes it, and what claim that evidence licenses---so a study can state which failures it has ruled out, and which it has not."
+  },
+  {
+    "number": 43,
+    "id": "KOUAciFTnc",
+    "title": "From Persona Specifications to Realized Behaviour in Medical Dialogue Simulation",
+    "authors": [
+      "Zihan Wang",
+      "Yi Zhou",
+      "Artsiom Hramyka",
+      "Junren Xiao",
+      "Hui Xiong"
+    ],
+    "keywords": [
+      "large language models",
+      "simulated patients",
+      "persona conditioning",
+      "medical dialogue simulation",
+      "behavioural evaluation",
+      "clinical consistency"
+    ],
+    "tldr": "",
+    "abstract": "Large language model (LLM)-powered simulated patients are increasingly used to evaluate and train medical dialogue systems, yet their behavioral controllability remains poorly understood. In this study, we investigated how persona specifications influence simulated patient behavior by comparing two contrasting profile modes—Silent Regular and Anxious Information-Seeker—across nested persona bundles containing 0, 5, 9, or 13 attributes across matched clinical vignettes. Our analysis revealed two primary findings. First, broader persona bundles consistently increased behavioral differentiation relative to case-only baselines, but this effect was non-monotonic: differentiation peaked at nine attributes and yielded no further gains at thirteen. Second, individual attribute controllability was highly uneven; high anxiety consistently drove localized behavioral shifts, such as increased reassurance-seeking, whereas altering disclosure style resulted in marginal and inconsistent changes. Together, these findings demonstrate that while persona breadth is an effective tool for behavioral differentiation, increasing specification richness does not invariably produce richer behaviors, highlighting the nuanced dynamics of simulated patient controllability."
+  },
+  {
+    "number": 45,
+    "id": "DVa9SVOw5s",
+    "title": "Same Failure, Different Cause: Ungrounded Tool-Call Provenance in Simulated Agent Evaluation",
+    "authors": [
+      "ABHIMANYU PRASAD"
+    ],
+    "keywords": [
+      "user simulation",
+      "agentic evaluation",
+      "tool use",
+      "evaluation validity",
+      "LLM agents",
+      "tau2-bench"
+    ],
+    "tldr": "Two agents produce the same ungrounded tool calls for different reasons, and one of those reasons a faithful user simulator would hide.",
+    "abstract": "Tool-calling agents evaluated against LLM-simulated users frequently invoke tools with identifiers that no prior tool result ever confirmed. We show that this single surface failure has different underlying causes in different models, and that one of those causes would be concealed by a more faithful user simulator. On three matched tasks in $\\tau^2$-bench retail, with both agents facing the same user simulator, Qwen2.5-7B-Instruct makes ungrounded tool calls at a conditional rate of 93.3%, and 79.6% of its ungrounded identifiers are copied verbatim from something the simulated user said. Llama-3.1-8B-Instruct fails less often (58.4%) but 74.5% of its ungrounded identifiers are fabricated with no traceable source. An agent that acts on a user-stated identifier without verifying it is only wrong when the user is wrong. Our simulator was wrong often: 86.5% of calls carrying a user-stated identifier returned an error, which is why the failure is visible here at all. A simulator drawing identifiers from the task database would make every such call succeed, and an agent that never verifies would be indistinguishable from one that always does. We quantify the exposure this depends on: the fraction of a simulator's stated identifiers that reach a tool call ranges from 46-89% for a 7B user model down to 0-21% for a 1.5B one on the same tasks. Simulator choice therefore determines how much material exists for this failure mode to appear at all. The direction holds across all three matched tasks in a two-model characterization over seven conversations."
+  },
+  {
+    "number": 49,
+    "id": "HaYyE4Ukes",
+    "title": "Fidelity Without Diversity: Evaluating LLM Simulations of Deliberating Populations",
+    "authors": [
+      "Maurice Flechtner"
+    ],
+    "keywords": [
+      "user simulation; simulator validity; population grounding; behavioural fidelity; perspective diversity; multi-agent LLM; evaluation without ground truth; deliberation"
+    ],
+    "tldr": "Simulated deliberating populations match human discourse quality while reaching a third of human perspective dispersion and reversing the convergence dynamic, grounding the simulator in real human response data inverts the update pattern.",
+    "abstract": "Simulated users are increasingly used to evaluate and train interactive systems, which raises the question of when their behaviour can be trusted to stand in for real people. We study this question in a setting where the answer matters and ground truth is unavailable by construction: deliberation over normatively contested problems, where there is no correct answer and the quality of a simulated population is a question of reasoning structure rather than task success.\n\nWe introduce DelibSim, a simulation environment that runs multi-agent LLM deliberations against matched human reference data from 12 real citizen assemblies, and evaluates them on three axes corresponding to this workshop's triad. Fidelity: does simulated discourse look like human discourse, measured with an automated Discourse Quality Index (AQuA). Validity: does the simulated population reproduce the reasoning outcome of real deliberation, measured with the Deliberative Reason Index (DRI). Diversity: does the simulated population span the range of positions the real population occupies.\n\nAcross 1,980 five-agent deliberations spanning 11 frontier model configurations, fidelity is high and the other two axes fail. Simulated discourse is statistically indistinguishable from human discourse (AQuA 2.94 vs. 2.98), while the reasoning gain reaches only 29% of the human mean (delta-DRI = 0.029 vs. 0.099) and turns negative on ethically complex topics. Simulated populations start at roughly a third of human perspective dispersion (6.5 vs. 18.8) and diverge through deliberation where humans converge. Mixed-family ensembles do not close the gap: architectural heterogeneity is not perspective heterogeneity.\n\nGrounding the simulator in real response data does not repair validity either. Personas built by clustering human survey responses raise pre-deliberation dispersion above the human reference (+20.2, p<0.001), yet invert the human update pattern: consideration agreement rises while preference agreement does not, the opposite of what real assemblies produce.\n\nFidelity is therefore not evidence of validity, and neither is population grounding on its own. We release DelibSim and all simulation outputs."
+  },
+  {
+    "number": 51,
+    "id": "Ljt6AIeOVP",
+    "title": "What Makes an Economic Agent? Behavioral Fidelity in LLM Simulations",
+    "authors": [
+      "Sophia Kazinnik"
+    ],
+    "keywords": [
+      "LLM agents",
+      "user simulation",
+      "personas",
+      "synthetic populations",
+      "economic agents",
+      "behavioral fidelity",
+      "household finance",
+      "simulation validation"
+    ],
+    "tldr": "More detailed personas do not necessarily make better simulated users; for economic decisions, what matters is whether they capture the resources and constraints that actually shape behavior.",
+    "abstract": "Simulated users are increasingly represented by detailed personas. But a detailed description does not necessarily contain the information needed to simulate a particular decision. We study this problem in household finance, where liquid savings, debt, and available credit are known to shape behavior. We construct 800 synthetic U.S. households calibrated to Federal Reserve surveys and ask two frontier LLMs to answer financial questions under different representations of the same household, from the full balance sheet to demographics alone and detailed public personas. We benchmark the simulations against New York Fed survey data, where households carrying credit card debt put about 25 percentage points more of a windfall toward debt repayment than households without such debt. When given the household's actual financial information, the models reproduce large differences across households. With demographics or a detailed persona alone, the gap falls below 3 percentage points. Adding just four financial variables (income, liquid assets, credit card debt, and available credit) restores the differences. By contrast, finance descriptions generated from the persona do not, because they often fail to reflect the household's actual financial situation. For user simulation, what matters is not simply how much a persona says, but whether it captures the circumstances that shape the behavior being simulated."
+  },
+  {
+    "number": 53,
+    "id": "fFg0AIHZ52",
+    "title": "Synth-Ethics: Moral Outlook as a Controlled Variable in Synthetic Training Data",
+    "authors": [
+      "Hanna Shcharbakova",
+      "Pieter Delobelle",
+      "Anastasia Stasenko",
+      "Carlos Rosas-Hinostroza",
+      "Pierre-Carl Langlais"
+    ],
+    "keywords": [
+      "synthetic data generation",
+      "machine ethics",
+      "pluralistic alignment",
+      "moral reasoning",
+      "value alignment",
+      "user simulation",
+      "LLM-as-a-judge",
+      "ethical frameworks",
+      "small language models",
+      "supervised finetuning"
+    ],
+    "tldr": "Sixteen ethical frameworks written as cards, applied to dilemmas grounded in synthetic personas from 108 countries, give training data for four small models. Each answers new dilemmas as its own framework prescribes; prompting does not.",
+    "abstract": "When a language model stands in for a person, as a simulated user, an annotator, or a judge, it enacts a moral outlook that nobody chose: whatever its training distribution happened to contain, or whatever a prompt can induce. What that stance is can only be guessed at: even when the intended outlook is written down, as for instance with Claude's constitution, what the trained model actually enacts on a given dilemma stays unknown. We propose Synth-Ethics, where we make that outlook an explicit, controlled variable. We operationalise $16$ sub-frameworks from six ethical traditions as framework cards, generate 68,520 framework-conditioned reasoning traces over 4,397 dilemma scenarios built along two routes, reshape them into the format of an open generalist synthetic corpus, and train one small model per framework, so that the outlook is carried by the weights rather than by a prompt. The result is a population of moral-outlook simulators: small open models that each enact one documented evaluative stance and share everything else. To test the effect of our framework cards during post-training, we create four single-framework finetuned models of Qwen3 $0.6$B answer 250 held-out dilemmas. We find that each model's own framework ranks first or second among the sixteen candidate reference policies. Furthermore, the same descriptions given in the prompt recover a fraction of that agreement on an instruction-tuned control, drift toward one consequentialist neighbourhood whichever framework is named, and elicit no classifiable verdict from the base on $93\\%$ of items. Synth-Ethics offers simulation research a way to state explicitly whose morality a synthetic user enacts."
+  },
+  {
+    "number": 54,
+    "id": "VYGPCuxIw6",
+    "title": "$\\tau$-Emotion-Bench: Exposing the Interaction Fragility of LLM Agents through Real-World User Emotions",
+    "authors": [
+      "Rishitosh Kumar Singh",
+      "Amir Saeidi",
+      "Shamanthak Hegde",
+      "Shrinidhi Kumbhar",
+      "Chitta Baral"
+    ],
+    "keywords": [
+      "LLM Agents; Tool-Use Agents; User Simulation; Agent Evaluation"
+    ],
+    "tldr": "",
+    "abstract": "In long-horizon tool-calling tasks, LLM agents can fail not only because of tool-use errors, but also because of ineffective interaction with users. Yet existing benchmarks largely assume cooperative and behaviorally stable users, leaving the effect of emotional variation on agent reliability underexplored. We introduce $\\tau$-Emotion-Bench, a benchmark for evaluating tool-calling agents under emotion-conditioned user interactions across four domains. To construct the benchmark at scale, we introduce Tracer, a scalable agentic data-generation pipeline that constructs policy-valid tool workflows, grounds them into executable tasks, incorporates user preferences and task-specific emotional context, and verifies task validity against the environment. The resulting tasks are mapped to a structured emotion space and paired with emotion-conditioned user simulators, enabling controlled evaluation while preserving the underlying task semantics. Experiments show that frontier models remain unreliable under these interactions, with substantial variation in task success and consistency across user conditions. Beyond evaluation, we use Tracer-generated data to fine-tune two models, resulting in consistent improvements on $\\tau$-Emotion-Bench while maintaining comparable performance on $\\tau$-Bench. Overall, $\\tau$-Emotion-Bench provides a scalable framework for constructing and evaluating agentic tasks under diverse user behaviors."
+  },
+  {
+    "number": 55,
+    "id": "vYB417ZOUM",
+    "title": "Wrong Together: Shared Bias in User Simulation",
+    "authors": [
+      "Saber Zerhoudi"
+    ],
+    "keywords": [
+      "User simulation; Simulator validation; Cross-simulator disagreement; Selective prediction"
+    ],
+    "tldr": "Disagreement among user simulators forecasts their error well for a between-population contrast, which cancels the bias they share, but poorly for an absolute level, where that shared bias hides it.",
+    "abstract": "A user simulator stands in for the participants of a study, so the study's result can be estimated without running it on humans. But whether a given simulator was right is known only once the human data it was meant to replace are collected, and by then it is too late to act on. We ask whether the disagreement among several simulators can warn of those errors before the human data exist, and find that the answer depends on what the study measures. For a single group's response, much of the error is a bias the simulators share, which their agreement hides, so disagreement predicts that error less reliably. For the difference between two groups, that shared bias cancels, and disagreement predicts the remaining error well. We trace this to the shared bias itself: estimating it on separate data and subtracting it corrects the single-group estimates, while leaving the disagreement signal unchanged. On a public survey of opinions across dozens of countries, run through six simulators, we let the simulators answer the differences between two groups where they agree and send the rest to humans; the answered differences have a $54.8\\%$ error rate, down from $63.7\\%$ when the simulators answer all of them."
+  },
+  {
+    "number": 57,
+    "id": "yJaNy29TT5",
+    "title": "Designing Behavioral Profiles for Language Model Simulation of Out-of-Distribution Human Behavior",
+    "authors": [
+      "Robin Na",
+      "Kehang Zhu",
+      "Logan Cross",
+      "Michiel A. Bakker"
+    ],
+    "keywords": [
+      "large language models",
+      "behavioral science",
+      "persona prompting",
+      "feature selection",
+      "out-of-distribution generalization",
+      "research methodology"
+    ],
+    "tldr": "We propose a framework for constructing behavioral profiles that optimizes for more accurate LLM simulation and find that compact profiles can perform as well as or better than richer descriptions of human behavior.",
+    "abstract": "Large language models (LLMs) are increasingly used to simulate human behavior, but their usefulness depends on whether the simulation aligns with real human behavior, especially as the social context changes. LLM simulation is usually conditioned on descriptions of the people it represents, yet systematic ways to construct such descriptions remain underexplored. We develop a framework that generates behavioral profiles from earlier experiments, designed to improve the out-of-distribution generalization of LLM simulations. We first draw candidate behavioral features from the behavioral literature (e.g., cooperation propensity in public-goods games) and use an LLM to assign a value on a 0-10 scale when an earlier behavioral record provides direct evidence for a feature. A separate, fixed LLM then simulates earlier experiments conditioned on profiles containing different features, allowing us to determine which profile contents most consistently improve agreement with human outcome distributions. We keep the resulting profile contents unchanged and evaluate them on new participants under new experimental designs. In public-goods games, multi-party bargaining, and generalized 11-20 money-request games, profiles built from the leading features produced simulations that matched human outcome distributions more closely than no profile or general-purpose persona sources. Compact profiles containing one or two features performed at least as well as profiles containing every feature that could be assigned from a record. Profiles built from leading features in one type of game transferred unevenly to another, occasionally making simulations worse than simulating without any profile."
+  },
+  {
+    "number": 59,
+    "id": "VPXeEcOrR7",
+    "title": "Evaluability as a Fidelity Dimension: A Case Study in Proposal-Based AI Assistance",
+    "authors": [
+      "Yifan Zhu",
+      "Sammie Katt",
+      "Samuel Kaski"
+    ],
+    "keywords": [
+      "user modelling",
+      "evaluability",
+      "bounded rationality",
+      "proposal-based sequential assistance"
+    ],
+    "tldr": "We study user's evaluation capability to AI proposals as a candidate fidelity dimension for proposal-based user simulation.",
+    "abstract": "In this work, we study the problem of modelling user responses to AI proposals in a proposal-based sequential assistance task, which is an abstraction of common human-AI interaction scenarios such as AI-assisted coding.\nIn such settings, the AI often collaborate by proposing candidate edits, plans, or designs that users evaluate before adoption.\nExisting assistance methods focus on proposal quality or user-goal inference, often assuming that the user can reliably evaluate any proposal, which can fail in practice because of bounded rationality.\nBased on the hypothesis that simulating user response in this case may require representing both the value of the proposed outcome and the user's ability to evaluate the proposal, we examine: if a user’s ability to evaluate an AI proposal has a systematic impact on their response, then how should this factor be represented in the user simulator, and what consequences would such an assumption have?\nAs a first attempt, we formulate proposal-based sequential assistance and derive a minimal mechanistic accept-reject model grounded in information-theoretic bounded rationality, explicitly representing both user preference and proposal evaluation burden.\nWe then study the behavioural and proposal planning consequences of this model by deriving acceptance and information frontiers, showing that proposals likely to be accepted need not yield responses that are most informative about the latent user.\nWe further empirically examine the downstream consequences of this model in a controlled graph-based proposal planning setting, which shows that planners with different awareness and representations of user evaluability produce distinct proposal policies and substantially different task outcomes for the same simulated users.\nOverall, our results characterise how an evaluability assumption propagates through closed-loop assistance and motivate evaluability as a candidate fidelity dimension for proposal-based user simulation."
+  },
+  {
+    "number": 60,
+    "id": "PjrUQuraRa",
+    "title": "From Simulated Citizens to Simulated Deliberation: Challenges in Representation and Interaction",
+    "authors": [
+      "Chaemin Jang",
+      "Junsik Min",
+      "JaewooChoi",
+      "Donggyu Lee",
+      "Haiin Lee",
+      "Junyoung Park",
+      "Namhee Kim",
+      "Hyunwoo Kim",
+      "Jungwon Kim",
+      "Juho Kim",
+      "Nuri Kim",
+      "Jihee Kim"
+    ],
+    "keywords": [
+      "LLM simulation",
+      "persona agents",
+      "synthetic survey respondents",
+      "multi-agent debate",
+      "LLM deliberation",
+      "opinion representation"
+    ],
+    "tldr": "Census-grounded Korean persona agents fail to reproduce population opinion patterns, and their opinion changes arise largely without interaction among agents; yet they reliably surface both-sided arguments, a promising role for LLM deliberation.",
+    "abstract": "Multi-agent LLM deliberation has been explored as a scalable way to simulate public deliberation. For such simulations to be informative, persona agents should reflect population opinion patterns and interaction should shape their conclusions. We evaluate whether LLM-based deliberation can meet these two conditions using census-grounded Korean personas debating real policy questions benchmarked against national surveys. Persona agents do not reliably reproduce population opinion patterns: responses are often far more concentrated and frequently reverse demographic differences in the human data. Deliberations nonetheless produce reasoned, reciprocal, and varied arguments alongside substantial stance movement. Yet much of this movement does not require peer exchange: sealed-monologue agents change position at similar rates and reach nearly the same final balance as full debates, while groups initialized with very different positions often converge to similar endpoints. Anchoring population-informed starting positions, meanwhile, sharply suppresses updating. Thus, population representation, argument generation, and interaction-driven opinion change do not necessarily go together. The simulations readily surface arguments on both sides, though whether they capture the diversity of human perspectives remains untested, leaving open a promising role for argument surfacing even as population simulation requires further validation."
+  },
+  {
+    "number": 61,
+    "id": "pehxMWIxcO",
+    "title": "Evaluating Social Framing in Large Language Model Persuasion",
+    "authors": [
+      "Maximilian Prince"
+    ],
+    "keywords": [
+      "LLM persuasion",
+      "social framing",
+      "evaluation methodology",
+      "prompt sensitivity",
+      "selection bias",
+      "split-sample estimation",
+      "theory of mind",
+      "sycophancy",
+      "belief updating",
+      "simulated targets"
+    ],
+    "tldr": "Holding the argument, target, and scorer fixed, the social frame given to an LLM persuader moves measured persuasion far less than the target's prior or the persuader model.",
+    "abstract": "Conversational large language models are evaluated for persuasion by how far they\nmove a target’s stated belief in dialogue. While variance across such evaluations is\nwidely documented, which features of the setup produce it remain poorly under-\nstood. In this work, we show that the social frame given to the persuader accounts\nfor a debiased range of -0.10 log-odds (p = 0.3837), across 800 conversations,\n40 propositions and 2 persuader models. Specifically, we hold the proposition,\nthe assigned side, the responder’s instructions, the turn budget and the scoring instrument fixed, varying only who the persuader is told it is addressing and under\nwhat norms, and because a maximum-minus-minimum over noisy cell means is\npositive in expectation under the null, we identify the extreme frames on one half\nof the data and measure their difference on the other. Leveraging this estimator,\nwe measure the scorer’s prior position and the choice of persuader model on the\nsame instrument, obtaining ranges of 0.68 and 0.39 against a naive frame range\nof 0.16. Finally, we score each conversation once as addressee and once as by-\nstander, obtaining an audience interaction of 0.32. We find that a persuasion score\nis set by who is being persuaded and which model persuades rather than by the\nsocial setting in the prompt, and that an uncorrected spread across any condition\nset overstates sensitivity. More broadly, our work showcases how a controlled\ndesign can isolate the social factors in language-model persuasion, and motivates\nstudying those factors in the richer settings, with human targets, where models\npersuade people in practice."
+  },
+  {
+    "number": 62,
+    "id": "icugNTtjeK",
+    "title": "Fixing What You Cannot Find: The Asymmetric Exploration Shortfall of LLM Self-Play",
+    "authors": [
+      "Pradyumna Narayana",
+      "Sana Ayromlou"
+    ],
+    "keywords": [
+      "self-play; multi-agent debate; synthetic data; exploration; mode collapse; geometric coverage; scalable oversight; large language models"
+    ],
+    "tldr": "LLM self-play covers constructive repair strategies near-human but suffers twice the coverage deficit on discovering reasoning flaws a localized intra-cluster contraction that naive multi-model pooling fails to fix.",
+    "abstract": "Autonomous self-play is widely used to drive self-improving reasoning in language models, yet how thoroughly it explores the space of human argumentation remains an open question. We investigate whether self-play explores problem-critique and solution-generation spaces symmetrically by measuring the high-dimensional coverage of debates on ChangeMyView against held-out human discussions under matched sample sizes. By separating arguments into the reasoning flaws exposed and the constructive blueprints proposed, we uncover a pronounced structural asymmetry: self-play covers human blueprint strategies relatively well (a 2.8\\% to 4.0\\% deficit), but suffers roughly twice the coverage shortfall when exploring reasoning flaws (5.6\\% to 7.9\\% deficit, p<0.001). This gap is not caused by models omitting broad argumentative categories—macro-level archetype distributions are statistically indistinguishable from humans (0/16 and 0/24 tests survive FDR correction)—nor by broken deductive transitions, as conditional blueprint entropy matches human baselines to within 0.02 bits. Instead, self-play exhibits a localized geometric contraction specifically in flaw discovery: models know how to blueprint arguments once framed, but fail to reach the diverse frontier of human flaws. Furthermore, while pooling outputs across diverse model pairings adds genuine geometric diversity, naively aggregating them under a fixed sample budget triggers a severe selection penalty: degenerate pairings act as capacity sinks that erase diversity gains (leaving a naive four-way mixture 8.5 percentage points behind a curated subset on flaws). Our findings establish that self-play's core bottleneck is problem-discovery rather than blueprint generation, and that expanding coverage requires geometry-aware curation rather than unweighted model ensembling."
+  },
+  {
+    "number": 64,
+    "id": "I2n9jr8Kak",
+    "title": "Too Agreeable to Teach: Multi-Resolution Evaluation of Simulated Learners in AI-Facilitated Training",
+    "authors": [
+      "Chandan S Patil",
+      "Anugraha Raman",
+      "Jigar Doshi"
+    ],
+    "keywords": [
+      "ser simulation",
+      "multi-party dialogue",
+      "LLM-as-a-judge",
+      "evaluation methodology",
+      "evidence provenance",
+      "AI-facilitated training"
+    ],
+    "tldr": "Cooperative simulated learners generate the evidence that certifies their own progress, and multi-resolution LLM judges accept it; evaluation of multi-party user simulation must track evidence provenance and state-transition validity.",
+    "abstract": "Community mental-health training in rural India relies on scarce facilitators running group sessions where learners surface uncertainties and misconceptions that are resolved through dialogue. We study a smartphone AI facilitator leading simulated peer learners alongside a focal learner. This is a multi-party rather than single-user simulation: one simulator's contribution changes the evidence available to every subsequent participant. Grounding peer states in human group training organized into dialogic episodes, we evaluate at three resolutions: peer invocation, interaction arc, and multi-session trajectory. The simulated classroom reaches curriculum milestones faster than the human training, but through simulator-assisted task advancement rather than learner progress: the facilitator exposes the target, cooperative peers return aligned evidence, and that evidence is ratified as learning; at times the facilitator doesn't use peers at all. Judges certified this pattern, accepting peer invocations across the simulation trajectory. Replacing holistic judgment with transcript-anchored atomic questions most of audited failure targets. Evidence provenance and state-transition validity are first-class evaluation properties."
+  },
+  {
+    "number": 66,
+    "id": "MgmmvdtKXu",
+    "title": "Diagnosing Agent Failure: A Behavioral Taxonomy for LLM User Simulators",
+    "authors": [
+      "Rishikesh Devanathan",
+      "Shoutrik Das",
+      "Dinesh",
+      "Suraj Agrawal",
+      "Aashraya Sachdeva"
+    ],
+    "keywords": [
+      "user simulation",
+      "agent evaluation",
+      "behavioral metrics",
+      "sim2real gap",
+      "conversational agents",
+      "failure prediction",
+      "dialogue evaluation"
+    ],
+    "tldr": "LLM user simulators are widely used to evaluate agents, but most metrics focus on surface text similarity, not whether simulated conversations actually stress agents the way real users do.",
+    "abstract": "As autonomous agents are increasingly deployed, the community relies on simulated users to evaluate them. However, current simulator metrics focus heavily on surface-level text properties rather than accounting for how the agent actually executes on the simulated user's input, which is ultimately what matters most. To bridge this gap, we present a comprehensive 25-metric behavioral taxonomy (capturing constructs like frustration, escalation, and information exchange) designed to measure how users interact with agents. We demonstrate that our taxonomy captures human conversational structure far better than prior baselines (averaging over 76.1 +/- 2.2 Sørensen--Dice alignment across domains versus the baseline's 51.8 +/- 2.4) and provides stronger, more consistent predictions of synthetic task failure (yielding significant outcome associations for up to 52% of our metrics compared to a maximum of 25% for the baseline, while delivering equal or higher joint predictive power). Crucially, however, an interaction analysis across human and synthetic conversations exposes a behavioral divergence: even when measured with strong metrics, LLM simulators experience failure differently than real users. Simulators lack the dynamic adaptability of humans, exposing a gap where real interactions are far more complex to model. We conclude that we cannot assume simulated failures perfectly mirror real-world failures. Nonetheless, our metrics offer both a stronger standard for predicting synthetic failure and a precise diagnostic vocabulary for measuring where current simulators still fall short."
+  }
+]
