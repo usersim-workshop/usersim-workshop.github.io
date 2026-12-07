@@ -719,6 +719,10 @@ section {
   margin-bottom: 0.9em;
 }
 
+.panel a {
+  color: var(--sim-soft);
+}
+
 /* ------------------------------------------------------------- artifacts */
 
 .artifact-list {
@@ -1396,6 +1400,7 @@ section {
 }
 
 .speaker-section-title {
+  scroll-margin-top: 80px;
   margin: 2rem 0 1rem;
   font-family: var(--font-body);
   font-size: var(--step-1);
