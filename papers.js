@@ -11,8 +11,8 @@
 
   /* Presentation order within each block, by OpenReview submission number. */
   var SPOTLIGHTS = [
-    { name: 'Spotlights I', time: '12:00\u201312:30', numbers: [23, 43, 57, 51, 20] },
-    { name: 'Spotlights II', time: '15:00\u201315:30', numbers: [32, 4, 60, 42] }
+    { name: 'Spotlights I', time: '12:00\u201312:30', numbers: [4, 23, 43, 57, 51] },
+    { name: 'Spotlights II', time: '15:00\u201315:30', numbers: [32, 20, 60, 42] }
   ];
 
   var FORUM = 'https://openreview.net/forum?id=';
