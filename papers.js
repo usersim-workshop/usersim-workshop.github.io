@@ -15,6 +15,8 @@
     { name: 'Spotlights II', time: '15:00\u201315:30', numbers: [32, 20, 60, 42] }
   ];
 
+  var AWARDS = { 57: 'Best Paper Award', 42: 'Touchstone Award', 20: 'Bridge Award' };
+
   var FORUM = 'https://openreview.net/forum?id=';
   var PDF = 'https://openreview.net/pdf?id=';
 
@@ -86,6 +88,7 @@
         title.appendChild(link(paper.title, FORUM + paper.id));
         li.appendChild(title);
         li.appendChild(el('span', 'paper-authors', paper.authors.join(', ')));
+        if (AWARDS[n]) li.appendChild(el('span', 'paper-badge paper-badge-award', AWARDS[n]));
         items.appendChild(li);
       });
       section.appendChild(el('p', 'talk-meta', block.time + ' \u00b7 ' + block.name));
@@ -104,7 +107,8 @@
     text.appendChild(el('span', 'paper-title', paper.title));
     text.appendChild(el('span', 'paper-authors', paper.authors.join(', ')));
     summary.appendChild(text);
-    if (isSpotlight) summary.appendChild(el('span', 'paper-badge', 'Spotlight'));
+    if (AWARDS[paper.number]) summary.appendChild(el('span', 'paper-badge paper-badge-award', AWARDS[paper.number]));
+    else if (isSpotlight) summary.appendChild(el('span', 'paper-badge', 'Spotlight'));
     details.appendChild(summary);
 
     var body = el('div', 'paper-body');
