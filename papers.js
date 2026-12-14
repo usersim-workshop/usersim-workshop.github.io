@@ -84,11 +84,11 @@
         var paper = byNumber[n];
         if (!paper) return;
         var li = el('li', 'spotlight-item');
+        if (AWARDS[n]) li.appendChild(el('span', 'paper-badge paper-badge-award', AWARDS[n]));
         var title = el('span', 'spotlight-title');
         title.appendChild(link(paper.title, FORUM + paper.id));
         li.appendChild(title);
         li.appendChild(el('span', 'paper-authors', paper.authors.join(', ')));
-        if (AWARDS[n]) li.appendChild(el('span', 'paper-badge paper-badge-award', AWARDS[n]));
         items.appendChild(li);
       });
       section.appendChild(el('p', 'talk-meta', block.time + ' \u00b7 ' + block.name));

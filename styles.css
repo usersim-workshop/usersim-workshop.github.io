@@ -975,7 +975,54 @@ section {
 
 .spotlight-item .paper-badge {
   display: inline-block;
-  margin-top: 0.35rem;
+  margin: 0 0 0.3rem;
+}
+
+.sponsor-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 8.5rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+
+.sponsor-card:hover {
+  border-color: var(--border-strong);
+}
+
+.sponsor-logo-nvidia {
+  width: min(100%, 11rem);
+  height: auto;
+}
+
+.sponsor-logo-mercor {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sponsor-logo-mercor img {
+  width: 2.6rem;
+  height: 2.6rem;
 }
 
 .spotlight-blocks {
