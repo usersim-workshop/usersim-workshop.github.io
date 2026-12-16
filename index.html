@@ -60,6 +60,7 @@
       <div class="btn-row">
         <a class="btn btn-primary" href="#program">Schedule</a>
         <a class="btn btn-primary" href="#papers">Accepted Papers</a>
+        <a class="btn btn-primary" href="#awards">Paper Awards</a>
       </div>
     </div>
 
@@ -285,6 +286,33 @@
       <p class="prose reveal">All accepted papers are available on OpenReview as a public, non-archival collection; they do not appear in the archival NeurIPS proceedings. Papers with an in-person presenter appear at the poster session from 10:00 to 11:30 in Hall Neuilly, boards 544&ndash;579, and selected papers also as contributed spotlights.</p>
       <div class="btn-row reveal">
         <a class="btn btn-primary" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/UserSim#tab-accepted-papers">Browse accepted papers on OpenReview</a>
+      </div>
+
+      <div class="awards" id="awards">
+        <h4 class="paper-browser-head">Paper awards</h4>
+        <p class="prose reveal">Announced at the workshop on 12 December. The Best Paper Award is sponsored by NVIDIA, and the Touchstone and Bridge Awards by Mercor.</p>
+        <div class="sponsor-row reveal">
+          <a class="sponsor-card" href="https://www.nvidia.com/">
+            <img class="sponsor-logo-nvidia" src="assets/sponsors/nvidia-logo.svg" width="656" height="120" alt="NVIDIA">
+            <span>Best Paper Award</span>
+          </a>
+          <a class="sponsor-card" href="https://www.mercor.com/">
+            <span class="sponsor-logo-mercor"><img src="assets/sponsors/mercor-logo.png" width="192" height="192" alt="">Mercor</span>
+            <span>Touchstone and Bridge Awards</span>
+          </a>
+        </div>
+        <figure class="award reveal">
+          <a href="assets/awards/best-paper-award.jpg"><img src="assets/awards/best-paper-award.jpg" width="1600" height="900" loading="lazy" alt="UserSim Best Paper Award: “Designing Behavioral Profiles for Language Model Simulation of Out-of-Distribution Human Behavior” by Robin Na, Kehang Zhu, Logan Cross, and Michiel A. Bakker (MIT, Stanford Digital Economy Lab, Google DeepMind). Which information about people should a simulator receive so that its predictions still hold when the rules change? Na and colleagues start from traits defined in economics research, use an LLM to score each trait from people’s actual choices and messages, and keep a trait only if it improves predictions in every earlier experiment. They then freeze the selection and test it on new people in cooperation, bargaining, and strategy games under rules never used in selection, comparing full outcome distributions on data released after the models’ training cutoffs. A single well-chosen trait, such as pulling back after others stop contributing, matched human behavior better than rich off-the-shelf personas, though traits learned in one game can hurt predictions in another."></a>
+          <figcaption><strong>Best Paper Award</strong> &middot; <a href="https://openreview.net/forum?id=yJaNy29TT5">Designing Behavioral Profiles for Language Model Simulation of Out-of-Distribution Human Behavior</a></figcaption>
+        </figure>
+        <figure class="award reveal">
+          <a href="assets/awards/touchstone-award.jpg"><img src="assets/awards/touchstone-award.jpg" width="1600" height="900" loading="lazy" alt="UserSim Touchstone Award: “A Common Decomposition of Errors in User Simulation” by Doruk Okur, Furkan Pala, Cem Pehlivan, Abdulsamet Alan, Eren Ekrem Kallıkçı, Baran Ataş, and Ömer Veysel Çağatan (Talp Inc). Studies that test AI systems with simulated users usually report a single realism score, which can look completely fine even when the simulated user is missing the details that drive a person’s choices, fills the gaps with stereotypes, or is scored by a judge that cannot tell right answers from wrong ones. Okur and colleagues propose a common decomposition of these errors into five parts, each with its own row on a reporting card: what the description of a person captures, how the model fills in what it leaves out, how the model acts on it, how the result is measured, and which people and situations the data covers. Applied to models predicting how 256 real people later answered a survey, the decomposition reveals that personas change a third of the model’s answers without making them more accurate, and that AI judges are almost perfectly consistent yet barely better than chance: reliable, but not valid."></a>
+          <figcaption><strong>Touchstone Award</strong> &middot; <a href="https://openreview.net/forum?id=6HIZFwdKiN">A Common Decomposition of Errors in User Simulation</a></figcaption>
+        </figure>
+        <figure class="award reveal">
+          <a href="assets/awards/bridge-award.jpg"><img src="assets/awards/bridge-award.jpg" width="1600" height="900" loading="lazy" alt="UserSim Bridge Award: “StudentSim: Training LLM-based Student Simulators” by Ke Yang, Chenglong Wang, Michel Galley, Chandan Singh, Jeevana Priya Inala, ChengXiang Zhai, and Jianfeng Gao (Microsoft Research, University of Illinois Urbana-Champaign). Building AI tutors that adapt to each learner takes feedback from many real students, which is slow and costly to gather. StudentSim borrows a classic idea from education: a learner is judged both by what they do alone and by how far they get with a tutor’s help. Each simulator is therefore scored on whether it reproduces a student’s own answers, mistakes included, and whether it takes up a tutor’s guidance. Trained first on records pooled from many learners and then on each of 60 real students in chess, English writing and math, these small simulators outperform a frontier model on both measures on held-out records. A chess tutor trained by practicing on them is rated more accurate and more personalized by expert players."></a>
+          <figcaption><strong>Bridge Award</strong> &middot; <a href="https://openreview.net/forum?id=6ADE83mbPS">StudentSim: Training LLM-based Student Simulators</a></figcaption>
+        </figure>
       </div>
 
       <div class="spotlights" id="spotlights" data-spotlights hidden></div>
